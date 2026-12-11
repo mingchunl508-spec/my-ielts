@@ -245,7 +245,13 @@ function studyPage(article, n, tab, params, marked) {
     content = `<div class="study-grid wide-reader"><div class="reader-col">${view.main}</div></div>`;
   } else {
     // Combined article + questions view
-    const left = renderPassageOnly(a, n, params);
+    const related = a.relatedReading;
+    const relatedLink = related ? `<a class="text-link" href="${esc(url(related.id))}">同主题阅读 · ${esc(related.title)}</a>` : '';
+    const overview = n.summary ? `<section class="study-card overview" id="abstract"><h2>文章大意</h2><p>${esc(n.summary)}</p>${relatedLink}</section>` : '';
+    const grouped = Boolean(a.studyGroupCount);
+    const outline = (n.logic || []).map((step, index) => renderLogicStep(step, index, grouped)).join('');
+    const flow = n.logic && n.logic.length ? `<section class="study-card" id="logic"><h2>行文逻辑</h2><div class="logic-links${grouped ? ' study-outline' : ''}">${outline}</div></section>` : '';
+    const left = overview + flow + renderPassageOnly(a, n, params);
     const right = `<div class="questions-col">${questionsOnly(a, n)}</div>`;
     content = `<div class="study-grid split-view">${left}${right}</div>`;
   }
