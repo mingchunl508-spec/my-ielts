@@ -1,1 +1,4336 @@
-[{"id":"329e6d73c516","en":"Bom Jesus","zh":"钻石海岸的幽灵船","part":"P1","highlight":false,"aliases":["Shipwreck in the Forbidden Zone"],"displayTypes":[],"types":["reading"],"paragraphCount":29,"sourceKind":"background","studyGroupCount":4,"topic":"历史"},{"id":"826aeb211bd3","en":"How to Clean a Beach","zh":"清理沙滩","part":"P3","highlight":false,"displayTypes":["tf","fill","mc"],"types":["fill","mc","tf"],"paragraphCount":10,"versionLabel":"阅读版本","variants":[["826aeb211bd3","带题原文"],["826aeb211bd3-background","背景长文",{"sourceKind":"background","studyGroupCount":5,"en":"How to clean a beach"}]],"topic":"环境"},{"id":"4cd50fb83735","en":"Louis Braille","zh":"布莱叶盲文","part":"P1","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":5,"topic":"文化"},{"id":"5704655b492e","en":"Five causes of collapse of civilizations","zh":"文明崩溃的五个原因","part":"P3","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":11,"sourceKind":"background","studyGroupCount":5,"topic":"历史"},{"id":"8a502765842a","en":"Book Reviews Architecture in the United States","zh":"美国建筑书评","part":"P3","highlight":false,"aliases":["Book Reviews: Architecture in the United States"],"displayTypes":[],"types":["reading"],"paragraphCount":7,"topic":"文化"},{"id":"c31370ef80ef","en":"Singing in the Brain","zh":"鸟类歌唱","part":"P2","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":14,"sourceKind":"background","studyGroupCount":4,"topic":"动植物"},{"id":"3929e3fa56e4","en":"History of Film","zh":"电影起源","part":"P1","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":23,"sourceKind":"background","studyGroupCount":6,"topic":"文化"},{"id":"77b91a368b40","en":"The Clustering of IT Companies","zh":"产业集聚","part":"P2","highlight":false,"aliases":["The Clustering of Modern IT Industries","The Clustering of Modern IT Industries IT","IT产业集聚","IT公司为何扎堆硅谷"],"displayTypes":["contain","mc","fill"],"types":["contain","mc","fill"],"paragraphCount":8,"topic":"经济管理","versionLabel":"阅读版本","variants":[["77b91a368b40","配套题版（A–H）"],["77b91a368b40-background","七段背景阅读",{"sourceKind":"background","paragraphCount":7,"en":"The Clustering of Modern IT Industries","zh":"产业集聚"}]]},{"id":"a2e2b0cc8a6f","en":"The contradictions of tourism","zh":"旅游业的矛盾","part":"P3","highlight":false,"displayTypes":["fill","mc","tf"],"types":["fill","mc","tf"],"paragraphCount":10,"aliases":["Nine Quandaries of Tourism"],"topic":"经济管理"},{"id":"f679c654a999","en":"Rights for Apes","zh":"类人猿权利","part":"P3","highlight":false,"displayTypes":["fill","mc","tf"],"types":["fill","mc","tf"],"paragraphCount":7,"versionLabel":"阅读版本","variants":[["f679c654a999","带题版（A–G）"],["f679c654a999-background","背景长文",{"en":"Great Apes and the Push for Legal Rights","zh":"猩猩的权利","sourceKind":"background","studyGroupCount":4,"paragraphCount":11}]],"aliases":["Great Apes and the Push for Legal Rights","猩猩的权利","为类人猿争取权利","人猿权利"],"topic":"动植物"},{"id":"cb442afcac49","en":"The Iditarod","zh":"雪橇犬比赛","part":"P1","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":15,"sourceKind":"background","studyGroupCount":4,"topic":"动植物"},{"id":"daa80192fcd1","en":"Mark Strizic: A career of an Australian photographer","zh":"墨尔本摄影师：马克·斯特里齐克的摄影生涯","part":"P3","highlight":false,"aliases":["Mark Strizic","Mark Strizic: Experimenter and Collaborator","澳大利亚摄影师的职业生涯"],"displayTypes":["match","tf","fill","mc"],"types":["match","tf","fill","mc"],"paragraphCount":9,"sourceLabel":"网上回忆版本（仅参考）","versionLabel":"阅读版本","variants":[["daa80192fcd1","人名匹配版（网上回忆，仅参考）"],["daa80192fcd1-summary","摘要选词版（F 先生）",{"paragraphCount":7,"sourceLabel":"网上回忆版本（仅参考）"}],["daa80192fcd1-background","背景长文",{"sourceKind":"background","studyGroupCount":4,"en":"Mark Strizic: Experimenter and Collaborator","zh":"墨尔本摄影师"}]],"topic":"文化"},{"id":"f56e47354288","en":"History of the SS Yongala","zh":"澳大利亚沉船","part":"P1","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":7,"topic":"历史"},{"id":"258f332053e2","en":"Mission Possible","zh":"新西兰火箭","part":"P2","highlight":false,"aliases":["Mission Possible: Inside Rocket Lab’s big commercial space venture"],"displayTypes":[],"types":["reading"],"paragraphCount":52,"sourceKind":"background","studyGroupCount":6,"topic":"科技"},{"id":"c8efd6b7db28","en":"Leo Burnett","zh":"摘星广告人 李奥贝纳","part":"P3","highlight":false,"aliases":["Leo Burnett: Sultan of Sell"],"displayTypes":[],"types":["reading"],"paragraphCount":13,"sourceKind":"background","studyGroupCount":4,"topic":"经济管理"},{"id":"ebb789b13533","en":"The way brain buys","zh":"超市购物决策","part":"P3","highlight":false,"aliases":["The way the brain buys"],"displayTypes":[],"types":["reading"],"paragraphCount":31,"sourceKind":"background","studyGroupCount":6,"topic":"经济管理"},{"id":"ea3085eb6d65","en":"The Sunlight Soap Story","zh":"阳光牌肥皂","part":"P1","highlight":true,"aliases":["Lever Brothers’ Sunlight Soap","Sunlight Soap","Lever Brothers' Sunlight Soap: A Revolution in Hygiene and Industry","利华兄弟的阳光牌肥皂","阳光肥皂的故事"],"displayTypes":["tf","fill"],"types":["tf","fill"],"paragraphCount":6,"sourceKind":"background","sourceLabel":"文章梗概（仅供参考）","versionLabel":"阅读版本","variants":[["ea3085eb6d65","六段梗概＋参考题"],["ea3085eb6d65-background","背景长文",{"en":"Sunlight Soap","zh":"阳光牌肥皂","sourceKind":"background","paragraphCount":15,"studyGroupCount":4}]],"topic":"经济管理"},{"id":"54abe9746994","en":"Cities Are Good for You by Leo Hollis","zh":"城市的辩论","part":"P3","highlight":false,"aliases":["Book Review: Cities Are Good for You by Leo Hollis"],"displayTypes":[],"types":["reading"],"paragraphCount":11,"sourceKind":"background","studyGroupCount":4,"relatedReading":{"id":"we-should-live-in-cities","title":"我们应该住在城市里"},"topic":"公共社会"},{"id":"8d38ed561968","en":"What Are the 1,000 Foods to Eat Before You Die?","zh":"千味人生","part":"P3","highlight":false,"aliases":["What Are the 1,000 Foods to Eat Before You Die","死前必吃的1000道菜","一生必尝的1000种美食","死前必吃的1000种食物","1000 Foods to Eat Before You Die"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":5,"versionLabel":"阅读版本","variants":[["8d38ed561968","带题版（A–E）"],["8d38ed561968-background","背景长文",{"en":"What Are the 1,000 Foods to Eat Before You Die","zh":"死前必吃的1000道菜","sourceKind":"background","studyGroupCount":4,"paragraphCount":10}]],"topic":"文化"},{"id":"6f3d8a6998ee","en":"The Man Who Deciphered Linear B","zh":"英国语言学家","part":"P2","highlight":false,"aliases":["Michael Ventris: The Man Who Deciphered Linear B"],"displayTypes":[],"types":["reading"],"paragraphCount":12,"sourceKind":"background","studyGroupCount":5,"topic":"文化"},{"id":"0509764b22ee","en":"Exploding the Self-Esteem Myth","zh":"自尊","part":"P3","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":28,"sourceKind":"background","studyGroupCount":6,"topic":"心理"},{"id":"5ae8daf2132c","en":"Lawrence Johnston and Hidcote Garden","zh":"花园的传承","part":"P3","highlight":false,"displayTypes":["mc","fill","tf"],"types":["fill","mc","tf"],"paragraphCount":7,"aliases":["Lawrence Johnston and Hidcote Gardens"],"versionLabel":"阅读版本","variants":[["5ae8daf2132c","带题原文"],["5ae8daf2132c-background","背景长文",{"sourceKind":"background","studyGroupCount":4,"en":"Lawrence Johnston and Hidcote Gardens"}]],"topic":"动植物"},{"id":"a0c1ef865d37","en":"The Spinning Jenny","zh":"珍妮纺纱机","part":"P1","highlight":false,"displayTypes":["fill","tf"],"types":["fill","tf"],"paragraphCount":5,"topic":"科技","aliases":["James Hargreaves and Spinning Jenny","James Hargreaves and the Spinning Jenny"],"versionLabel":"阅读版本","variants":[["a0c1ef865d37","配套题版（A–E）"],["a0c1ef865d37-background","六段背景阅读",{"sourceKind":"background","paragraphCount":6,"en":"The Spinning Jenny","zh":"珍妮纺纱机"}]]},{"id":"a13caba473de","en":"Let's all be friends","zh":"社会关系","part":"P3","highlight":false,"displayTypes":["mc","tf","fill"],"types":["mc","tf","fill"],"paragraphCount":15,"sourceKind":"background","studyGroupCount":4,"aliases":["让我们都成为朋友","让我们成为朋友","社交网络","社会网络"],"sourceLabel":"背景文章（非考试原文） · 参考题","topic":"公共社会"},{"id":"bfcac3e1607a","en":"Views of the world","zh":"地图的视角","part":"P2","highlight":false,"displayTypes":[],"types":["reading"],"paragraphCount":9,"topic":"环境"},{"id":"629260a34c86","en":"The International Meteorite Market","zh":"陨石贸易","part":"P2","highlight":false,"displayTypes":["heading","match","fill"],"types":["fill","heading","match"],"paragraphCount":5,"versionLabel":"阅读版本","variants":[["629260a34c86","带题原文"],["629260a34c86-background","背景长文",{"sourceKind":"background","studyGroupCount":5,"en":"The International Meteorite Market"}]],"topic":"经济管理"},{"id":"ab50dc51c634","en":"The Role of Mothers in the Origins of Music","zh":"母亲在音乐起源中的作用","part":"P2","highlight":false,"displayTypes":["heading","fill"],"types":["fill","heading"],"paragraphCount":6,"aliases":["母亲角色与音乐起源","儿向语","motherese"],"versionLabel":"阅读版本","variants":[["ab50dc51c634","带题版（A–F）"],["ab50dc51c634-background","背景长文",{"sourceKind":"background","studyGroupCount":5,"zh":"母亲角色与音乐起源"}]],"topic":"文化"},{"id":"c2472d135025","en":"A closer examination of a study on verbal and non-verbal messages","zh":"语言表达研究","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":10,"topic":"心理"},{"id":"f44f01dfb75e","en":"Some views on the use of headphones","zh":"耳机使用","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"382cfc2e8e26","en":"What makes a musical expert","zh":"音乐天赋","part":"P3","highlight":true,"aliases":["What makes a musical expert?"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"心理"},{"id":"b46388c47d3e","en":"Flower Power","zh":"鲜花的力量(花之力)","part":"P3","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"动植物"},{"id":"1bc30bc9df44","en":"Life on Mars","zh":"火星地球化改造","part":"P3","highlight":true,"aliases":["Life on Mars?"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":7,"topic":"科技"},{"id":"9cff5ce5fa73","en":"The Causes of Linguistic Change","zh":"语音的演变","part":"P3","highlight":true,"displayTypes":["tf","fill","match"],"types":["fill","match","tf"],"paragraphCount":8,"topic":"文化"},{"id":"e7d4bf9db8b1","en":"Does class size matter","zh":"课堂规模","part":"P3","highlight":true,"aliases":["Does Class Size Matter?"],"displayTypes":["contain","match"],"types":["contain","match"],"paragraphCount":6,"topic":"教育"},{"id":"02952140638a","en":"Living dunes","zh":"流动沙丘","part":"P3","highlight":true,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"环境"},{"id":"75bbd1cc43ca","en":"Insect-inspired robots","zh":"昆虫机器人","part":"P3","highlight":true,"displayTypes":["contain","match","short"],"types":["contain","match","short"],"paragraphCount":6,"topic":"科技"},{"id":"34c21f499ae9","en":"Rebranding art museums","zh":"博物馆品牌重塑","part":"P3","highlight":true,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"文化"},{"id":"fdd29af468f4","en":"200 Years of Australian Landscapes at the Royal Academy in London","zh":"澳洲风景展","part":"P3","highlight":true,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":9,"topic":"文化"},{"id":"be55e24d9a7a","en":"Elephant Communication","zh":"大象交流","part":"P3","highlight":true,"displayTypes":["mc","fill"],"types":["fill","mc"],"paragraphCount":8,"topic":"动植物"},{"id":"e9377c4a50c8","en":"The Significant Role of Mother Tongue in Education","zh":"母语教育","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":7,"topic":"教育"},{"id":"56821a6ae2b0","en":"The strange world of sight","zh":"奇异的视觉世界","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"心理"},{"id":"de7138b9c764","en":"The Fruit Book","zh":"果实之书","part":"P3","highlight":true,"displayTypes":["contain","fill"],"types":["contain","fill"],"paragraphCount":9,"topic":"动植物"},{"id":"87edebf273b7","en":"Voynich Manuscript","zh":"伏尼契手稿","part":"P3","highlight":true,"aliases":["The Voynich Manuscript"],"displayTypes":["tf","mc","fill","match"],"types":["fill","match","mc","tf"],"paragraphCount":10,"topic":"历史"},{"id":"e8b04119c304","en":"Children’s literature studies today","zh":"儿童文学","part":"P3","highlight":true,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":10,"topic":"文化"},{"id":"cda853c3b07a","en":"Petrol power an eco-revolution","zh":"交通的革命","part":"P3","highlight":true,"aliases":["Petrol power: an eco-revolution?"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"科技"},{"id":"19404737786c","en":"Risk taking","zh":"风险感知","part":"P3","highlight":true,"displayTypes":["contain","mc","ending"],"types":["contain","ending","match","mc"],"paragraphCount":8,"topic":"心理"},{"id":"0b29f88e976d","en":"Improving Patient Safety","zh":"药品包装设计","part":"P3","highlight":true,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":8,"topic":"医学健康"},{"id":"39163daae313","en":"The New Zealand writer Margaret Mahy","zh":"新西兰女作家","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"文化"},{"id":"974bec815c2a","en":"Science and Filmmaking","zh":"电影科学(CGI)","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":7,"topic":"科技"},{"id":"3a3e5ad6a9e6","en":"The Art of Deception","zh":"欺骗的艺术","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":7,"topic":"心理"},{"id":"065474713214","en":"The origin of language","zh":"语言的起源","part":"P3","highlight":true,"displayTypes":["mc","ending"],"types":["ending","match","mc"],"paragraphCount":8,"topic":"文化"},{"id":"4ff178a15218","en":"Jean Piaget (1896–1980)","zh":"让·皮亚杰","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":10,"topic":"教育"},{"id":"4ebd2afa4982","en":"Robert Louis Stevenson","zh":"苏格兰作家","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":5,"topic":"文化"},{"id":"49bdde7ae660","en":"The tuatara – past and future","zh":"新西兰蜥蜴","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"c39afc3b0590","en":"When people are ‘deaf’ to music","zh":"失乐症","part":"P3","highlight":true,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":7,"topic":"医学健康"},{"id":"4c5c44ffedc0","en":"Research into the effects of different teaching styles","zh":"教学风格研究","part":"P3","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"教育"},{"id":"f5bcad7ebed0","en":"Biophilic Design","zh":"亲自然设计","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"环境"},{"id":"9b0d88d06d96","en":"Playing soccer","zh":"街头足球","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"教育"},{"id":"c7619f85295b","en":"New filter promises clean water for millions","zh":"新型泥土净水器","part":"P2","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"科技"},{"id":"7216bc1f4f54","en":"Walking and shoes in eighteenth-century London","zh":"伦敦鞋子的发展史","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":6,"topic":"历史"},{"id":"248b3d39aaa3","en":"Bird Migration","zh":"鸟类迁徙","part":"P2","highlight":true,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"动植物"},{"id":"d08271c1a608","en":"How do plants talk to each other","zh":"植物交流","part":"P2","highlight":true,"aliases":["How do plants talk to each other?"],"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"动植物"},{"id":"719aa476d633","en":"The problem of graffiti","zh":"涂鸦之困","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":6,"topic":"公共社会"},{"id":"4ca6cca4ab24","en":"Early Approaches to Organisational Design","zh":"组织设计","part":"P2","highlight":true,"displayTypes":["mc","match"],"types":["match","mc"],"paragraphCount":10,"topic":"经济管理"},{"id":"12881d945923","en":"Roller coaster","zh":"过山车","part":"P2","highlight":true,"aliases":["Roller coaster: the great fairground attraction"],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":12,"topic":"科技"},{"id":"265b189a02cf","en":"The Constant Evolution of the Humble Tomato","zh":"番茄的演化","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"动植物"},{"id":"6bbc87a1de7c","en":"The return of the black-footed ferret","zh":"黑足鼬","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"动植物"},{"id":"ec1e8874a621","en":"Multi-tasking and the brain","zh":"大脑与多任务处理","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"心理"},{"id":"51cad92687ec","en":"The Tasmanian Tiger","zh":"袋狼","part":"P2","highlight":true,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":8,"topic":"动植物"},{"id":"866aae8b9768","en":"Corporate Social Responsibility","zh":"企业社会责任","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"经济管理"},{"id":"bb8a6b0b1aa9","en":"Seeing in the Sea","zh":"海中视觉","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"动植物"},{"id":"fe885c05df4e","en":"Herbal Medicines","zh":"新西兰草药","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":5,"topic":"动植物"},{"id":"5a5a95e46a1b","en":"Why don’t we sleep","zh":"失眠的原因","part":"P2","highlight":true,"aliases":["Why don’t we sleep?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"医学健康"},{"id":"a51e93af8666","en":"The conquest of malaria in Italy","zh":"意大利疟疾防治","part":"P2","highlight":true,"displayTypes":["contain","tf","fill"],"types":["contain","fill","tf"],"paragraphCount":8,"topic":"医学健康"},{"id":"7d6a9656bd8d","en":"Growing more for less","zh":"卫星农业","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"科技"},{"id":"5c2d4aef984f","en":"William Gilbert and Magnetism","zh":"电磁学之父","part":"P1","highlight":true,"displayTypes":["heading","tf","mc"],"types":["heading","mc","tf"],"paragraphCount":7,"topic":"科技"},{"id":"c5cc6557b544","en":"The Development of The Silk Industry","zh":"丝绸产业发展","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"经济管理"},{"id":"2614be730323","en":"Rubber","zh":"橡胶工艺发展史","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":6,"topic":"历史"},{"id":"5f65ff0d355b","en":"Fishbourne Roman Palace","zh":"罗马宫殿","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"1930cae3c776","en":"Australia’s Airborne Dentists","zh":"澳洲飞行牙医","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"医学健康"},{"id":"c9ba628d06ed","en":"Ahead of its time","zh":"新西兰头骨","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"历史"},{"id":"c242e6740229","en":"Sorry—who are you","zh":"脸盲症","part":"P1","highlight":true,"aliases":["Sorry—who are you?"],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"医学健康"},{"id":"0655a3909a20","en":"The Impact of the Potato","zh":"土豆的影响","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"动植物"},{"id":"c998d619a0dc","en":"What Lucy Taught Us","zh":"露西化石","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"历史"},{"id":"d30fad4a50b0","en":"The Origins of Weather Forecasting","zh":"天气预报","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"环境"},{"id":"d702d3204720","en":"The History of the Pencil","zh":"铅笔的历史","part":"P1","highlight":true,"variants":[["d702d3204720","笔记填空版"],["5b634fab4a91","流程图版"]],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"2fe277ca4959","en":"The Early History of Olive Oil","zh":"橄榄油的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":6,"topic":"动植物"},{"id":"91a0f5db3228","en":"Katherine Mansfield","zh":"新西兰作家","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"文化"},{"id":"daf8a7e825ca","en":"A Brief History of Humans and Food","zh":"人类食物的历史","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"35e40d4ff0ce","en":"Maori Fish Hooks","zh":"毛利鱼钩","part":"P1","highlight":true,"displayTypes":["contain","tf","fill"],"types":["contain","tf","fill"],"paragraphCount":10,"topic":"动植物","aliases":["Traditional Maori Fish Hooks","传统毛利鱼钩"],"versionLabel":"阅读版本","variants":[["35e40d4ff0ce","版本 1 · 段落信息匹配＋判断"],["35e40d4ff0ce-v2","版本 2 · 判断＋笔记填空",{"en":"Traditional Maori Fish Hooks","zh":"传统毛利鱼钩","paragraphCount":7}]]},{"id":"a0de1e689206","en":"The Pearls","zh":"珍珠","part":"P1","highlight":true,"aliases":["Pearls"],"displayTypes":["contain","tf","fill"],"types":["contain","fill","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"a9c5a2875e30","en":"A survivor’s story","zh":"新西兰猫头鹰","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"5303e1c59665","en":"A Brief History of Tea","zh":"茶叶简史","part":"P1","highlight":true,"displayTypes":["heading","match"],"types":["heading","match"],"paragraphCount":8,"topic":"动植物"},{"id":"9bfc9b587ccc","en":"New Understanding of Giraffes in the Wild","zh":"野生长颈鹿","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":12,"topic":"动植物"},{"id":"a43c698293d7","en":"Sleep Study on Modern-Day Hunter-Gatherers Dispels Popular Notions","zh":"部落睡眠研究","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"医学健康"},{"id":"a15080acec18","en":"Listening to the Ocean","zh":"海洋探测","part":"P1","highlight":true,"displayTypes":["contain","tf","mc"],"types":["contain","mc","tf"],"paragraphCount":7,"topic":"科技"},{"id":"1a788a02e99d","en":"Footprints in the Mud","zh":"恐龙脚印","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"c1aa9ed30589","en":"The Development of Plastics","zh":"塑料的发展史","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"历史"},{"id":"dda34e00a995","en":"The Whale Goes to Court","zh":"鲸鱼油","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"0fe15ea74fb0","en":"The Pyramid of Cestius","zh":"罗马金字塔","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":5,"topic":"历史"},{"id":"f88afb1550df","en":"The Blockbuster Phenomenon","zh":"博物馆爆款现象","part":"P1","highlight":true,"aliases":["The Blockbuster Phenomenon: A New Museum Trend"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"文化"},{"id":"60ad2b321fd5","en":"Learning by example","zh":"动物学习","part":"P1","highlight":false,"aliases":["Learning by example: evidence from studies of rats and birds"],"displayTypes":["contain","tf","fill"],"types":["contain","fill","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"6b5b62965075","en":"The life of Beatrix Potter","zh":"彼得兔作家","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"3fa42aa19119","en":"Building a castle","zh":"建造城堡","part":"P1","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"历史"},{"id":"b8325ca89510","en":"Scented Plants","zh":"植物的味道","part":"P1","highlight":false,"displayTypes":["contain","tf","mc"],"types":["contain","mc","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"58f6aadbc0cd","en":"Report on a university drama project","zh":"大学戏剧项目报告","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"教育"},{"id":"fb335f2b9f5f","en":"The nature of Yawning","zh":"打哈欠的本质","part":"P1","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"医学健康"},{"id":"168167740939","en":"The history of the bar code","zh":"条形码的历史","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"历史"},{"id":"957d214eac77","en":"The history of the guitar","zh":"吉他的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"文化"},{"id":"ff23e294206a","en":"The History of Tea","zh":"茶叶的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":11,"topic":"动植物"},{"id":"8072fefccdbf","en":"The unsung sense","zh":"被低估的嗅觉","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":12,"topic":"心理"},{"id":"7eda17c7efd8","en":"Categorizing societies","zh":"社会分类","part":"P1","highlight":false,"displayTypes":["tf","short"],"types":["short","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"5d249fa70343","en":"Caral an ancient South American city","zh":"卡拉尔古城","part":"P1","highlight":true,"aliases":["Caral: an ancient South American city"],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"a09ba8615da1","en":"Socotra Island","zh":"索科特拉岛","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"环境"},{"id":"127ca9429795","en":"An early cultural tourist","zh":"文化旅人","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"文化"},{"id":"b0eb5d7e6604","en":"Think Small","zh":"微观科学","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":5,"topic":"科技"},{"id":"509a4e081ec5","en":"Advertising Needs Attention","zh":"广告的吸引力","part":"P1","highlight":false,"displayTypes":["tf","short"],"types":["short","tf"],"paragraphCount":7,"topic":"经济管理"},{"id":"ced45e1f9d0d","en":"Chili peppers","zh":"辣椒的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"fa82b7364d88","en":"How to find your way out of a food desert","zh":"城市食物荒漠","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"5f74a61d1fe3","en":"Dolls through the ages","zh":"玩偶的变迁史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":11,"topic":"历史"},{"id":"57351e37c00f","en":"Thomas Young The last man who knew everything","zh":"托马斯·杨","part":"P1","highlight":false,"aliases":["Thomas Young: The last man who knew everything"],"displayTypes":["tf","short"],"types":["short","tf"],"paragraphCount":7,"topic":"科技"},{"id":"fc2aa07cbe0d","en":"The Tuatara of New Zealand","zh":"新西兰蜥蜴","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"a957e50550c8","en":"The Burgess Shale fossils","zh":"伯吉斯页岩","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"24dacbc46cb5","en":"Salt","zh":"盐的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"af3e0b0d8618","en":"Bovids","zh":"牛科动物","part":"P1","highlight":false,"displayTypes":["mc","match","short"],"types":["match","mc","short"],"paragraphCount":8,"topic":"动植物"},{"id":"74a236016e96","en":"Australia’s cane toad problem","zh":"澳洲蟾蜍","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"cb2bf97e4d98","en":"The Clipper Races","zh":"帆船竞速","part":"P1","highlight":false,"aliases":["The Clipper Races: an era of competition between cargo ships"],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"公共社会"},{"id":"0dff4d82469d","en":"Dyes and fabric dyeing","zh":"染料的历史","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"历史"},{"id":"d20ed99b267a","en":"Australian artist Margaret Preston","zh":"澳大利亚艺术家","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"文化"},{"id":"357082165581","en":"Sweet Trouble","zh":"澳洲制糖产业","part":"P1","highlight":false,"displayTypes":["tf","mc","match"],"types":["match","mc","tf"],"paragraphCount":6,"topic":"经济管理"},{"id":"05c95507f5be","en":"Deep sea discovery","zh":"深海发光生物研究","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"223955640ad3","en":"Egypt’s ancient boat-builders","zh":"古埃及造船","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"历史"},{"id":"340b95c4470b","en":"The internal body clock","zh":"生物钟","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"医学健康"},{"id":"65a534a3e72f","en":"Antarctic research","zh":"南极考察","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"环境"},{"id":"da9bbe11f64d","en":"The purpose of facial expressions","zh":"面部表情","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"心理"},{"id":"ffc8bfba9707","en":"THE EL NIÑO EFFECT","zh":"厄尔尼诺现象","part":"P2","highlight":false,"aliases":["THE EL NIÑO EFFECT"],"displayTypes":["tf","mc"],"types":["mc","tf"],"paragraphCount":11,"topic":"环境"},{"id":"d803e351cde5","en":"The Power of Smell","zh":"嗅觉的力量","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"心理"},{"id":"10b48222edf2","en":"The economic effect of climate","zh":"气候对经济的影响","part":"P2","highlight":false,"displayTypes":["heading","fill"],"types":["fill","heading"],"paragraphCount":7,"topic":"经济管理"},{"id":"901f282a44c9","en":"Speaking of Nothing","zh":"闲聊的意义","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"公共社会"},{"id":"062c446c5903","en":"The gender gap in New Zealand’s high school examination results","zh":"新西兰考试成绩的性别差异","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"教育"},{"id":"871d4304798d","en":"How are deserts formed","zh":"沙漠成因","part":"P2","highlight":false,"displayTypes":["contain","tf"],"types":["contain","tf"],"paragraphCount":8,"topic":"环境"},{"id":"2a92db1f3732","en":"War of the Plants","zh":"植物战争","part":"P2","highlight":true,"displayTypes":["contain","tf","mc"],"types":["contain","mc","tf"],"paragraphCount":6,"topic":"动植物"},{"id":"b2f88e72f147","en":"Orientation of Birds","zh":"鸟类的定位能力","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"动植物"},{"id":"1955af51d726","en":"Ideal Homes","zh":"理想居所","part":"P2","highlight":false,"displayTypes":["contain","tf","match"],"types":["contain","match","tf"],"paragraphCount":11,"topic":"环境"},{"id":"b4da153cd996","en":"Skyscraper Farming","zh":"摩天大楼种植","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"动植物"},{"id":"76f848590d27","en":"Pantomime","zh":"英式圣诞童话剧","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"文化"},{"id":"253c799a688a","en":"The history of the Celtic language","zh":"凯尔特语的历史","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"文化"},{"id":"5bfa885bf971","en":"The impact of invasive species","zh":"入侵物种的影响","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"动植物"},{"id":"aae401c66413","en":"Should space be explored by robots or by humans","zh":"人机太空探索","part":"P2","highlight":false,"aliases":["Should space be explored by robots or by humans?"],"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":6,"topic":"科技"},{"id":"61e777a2018e","en":"Born to Trade","zh":"交易的本能","part":"P2","highlight":false,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":5,"topic":"经济管理"},{"id":"80922db35b21","en":"A mechanical friend for children","zh":"孩子的机器人朋友","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"科技"},{"id":"1a1bde23c14c","en":"Goya's Portraits","zh":"西班牙画家·戈雅","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"文化"},{"id":"41b0bd51f968","en":"Paternity Leave","zh":"陪产假","part":"P2","highlight":false,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":6,"topic":"公共社会"},{"id":"800e2d7f387d","en":"Investment in shares versus investment in other assets","zh":"回报数据分析","part":"P2","highlight":false,"aliases":["Investment in Shares vs. Investment in Other Assets Which Gives the Greater Gain?"],"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"经济管理"},{"id":"c35266f11f4d","en":"Boring Buildings","zh":"无聊建筑","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"公共社会"},{"id":"1190aa6c2c1c","en":"Insect Decision-Making","zh":"昆虫决策","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"动植物"},{"id":"58a87a8e828b","en":"Lean Production Innovation","zh":"精益生产","part":"P2","highlight":true,"aliases":["Lean Production Innovation – In Manufacturing Systems"],"displayTypes":["heading","fill"],"types":["fill","heading"],"paragraphCount":7,"topic":"经济管理"},{"id":"b8745af36170","en":"Intelligent behaviour in birds","zh":"鸟类智慧行为","part":"P2","highlight":false,"displayTypes":["heading","match"],"types":["heading","match"],"paragraphCount":7,"topic":"动植物"},{"id":"8ae233a66743","en":"The power of music","zh":"音乐的力量","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"文化"},{"id":"57b966329bfd","en":"Viking Ireland","zh":"维京考古","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"历史"},{"id":"19c5cddd6691","en":"Keeping the water away","zh":"洪水防控","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"环境"},{"id":"e90aa3df89ed","en":"Why do we need the arts","zh":"艺术的意义","part":"P2","highlight":false,"aliases":["Why do we need the arts?"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"文化"},{"id":"244ce3093379","en":"Why Do We Need Sleep","zh":"睡眠的目的","part":"P2","highlight":false,"aliases":["Why Do We Need Sleep?"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"医学健康"},{"id":"1f6a006a540f","en":"The dingo debate","zh":"澳洲野犬_澳洲野狗","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"动植物"},{"id":"2d9e471b61a5","en":"Will Eating Less Make You Live Longer","zh":"节食与长寿","part":"P2","highlight":false,"aliases":["Will Eating Less Make You Live Longer?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"医学健康"},{"id":"9ab64c643ec2","en":"Solving the problem of waste disposal","zh":"垃圾处理","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"环境"},{"id":"4dbd6ff87e8b","en":"How the Petri dish supports scientific advances","zh":"培养皿","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"科技"},{"id":"2e160e4e36aa","en":"What is an unfair advantage in sport","zh":"不公平优势","part":"P2","highlight":false,"aliases":["What is an unfair advantage in sport?"],"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"公共社会"},{"id":"2d64291ee21f","en":"Why do singers lose their voices","zh":"歌手失声","part":"P2","highlight":false,"aliases":["Why do singers lose their voices?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"医学健康"},{"id":"04deeb2f6abf","en":"The return of monkey life","zh":"猴群回归","part":"P2","highlight":false,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"动植物"},{"id":"f528cfe8d008","en":"Travelling Plants","zh":"植物旅行","part":"P3","highlight":false,"displayTypes":["mc","fill","ending"],"types":["ending","fill","match","mc"],"paragraphCount":15,"topic":"动植物"},{"id":"713b4b5542ec","en":"Movement Underwater","zh":"水下运动","part":"P3","highlight":true,"displayTypes":["contain","fill"],"types":["contain","fill"],"paragraphCount":8,"topic":"动植物"},{"id":"c95f17b57499","en":"Music soothes and awes","zh":"音乐疗愈","part":"P3","highlight":false,"aliases":["Music soothes and awes – and may help us heal"],"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"医学健康"},{"id":"33b53b8832b8","en":"Mirror","zh":"镜子研究","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":7,"topic":"心理"},{"id":"895685ee53b6","en":"Crossing the Threshold","zh":"奥克兰美术馆","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"文化"},{"id":"0e3a23f3688d","en":"Tasmania’s Museum of Old and New Art","zh":"塔斯马尼亚古今艺术博物馆 MONA","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"文化"},{"id":"4cf773e78ad1","en":"The Long Road to Artificial Intelligence","zh":"人工智能之路","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"科技"},{"id":"3f18d236bf0f","en":"Learning to be bilingual","zh":"双语学习","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"教育"},{"id":"d638a0c1c6a4","en":"Book Review The Discovery of Slowness","zh":"富兰克林(慢的发现)","part":"P3","highlight":false,"aliases":["Book Review: The Discovery of Slowness by Sten Nadolny,"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"文化"},{"id":"d9052d99a105","en":"The Pirahã people of Brazil","zh":"巴西皮拉罕部落语言","part":"P3","highlight":false,"aliases":["The Pirahã people of Brazil"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"文化"},{"id":"b841e4528322","en":"Video Games’ Unexpected Benefits to the Human Brain","zh":"电子游戏的好处","part":"P3","highlight":false,"displayTypes":["tf","mc","match"],"types":["match","mc","tf"],"paragraphCount":8,"topic":"心理"},{"id":"c9555df335cb","en":"Decisions, Decisions","zh":"决策之间","part":"P3","highlight":false,"aliases":["Decisions, decisions!"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":12,"topic":"心理"},{"id":"0e7b23a4b30b","en":"All in the family","zh":"兄弟姐妹的影响","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"cd714f29b4b6","en":"What is social history","zh":"社会史","part":"P3","highlight":true,"aliases":["What is social history?"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":11,"topic":"历史"},{"id":"afa8a6ef8e98","en":"Innovation in Business","zh":"商业创新","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"经济管理"},{"id":"298094f3328d","en":"Grimm’s Fairy Tales","zh":"格林童话","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":9,"topic":"文化"},{"id":"1b1decf5c1ad","en":"Child’s Play in Medieval England","zh":"中世纪的游戏","part":"P3","highlight":false,"displayTypes":["contain","tf","match"],"types":["contain","match","tf"],"paragraphCount":8,"topic":"历史"},{"id":"fed23293da3d","en":"Unlocking the mystery of dreams","zh":"梦的解析","part":"P3","highlight":false,"displayTypes":["contain","mc","match"],"types":["contain","match","mc"],"paragraphCount":7,"topic":"心理"},{"id":"5ae30ee18ae2","en":"Yawning","zh":"打哈欠","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"医学健康"},{"id":"f4cc258863eb","en":"The fluoridation controversy","zh":"氟化水争议","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":10,"topic":"医学健康"},{"id":"96ae0fe6a851","en":"Humanities and the health professional","zh":"人文医学","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":9,"topic":"医学健康"},{"id":"e373d83374fd","en":"The hazards of multitasking","zh":"多任务处理","part":"P3","highlight":true,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":8,"topic":"心理"},{"id":"cbd6554ed5fb","en":"Let’s teach them how to teach","zh":"教他们如何教学","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":11,"topic":"教育"},{"id":"cfed24b450dd","en":"Language Strategy in Multinational Companies","zh":"跨国公司语言策略","part":"P3","highlight":false,"displayTypes":["mc","fill","short"],"types":["fill","mc","short"],"paragraphCount":6,"topic":"经济管理"},{"id":"58d8b1c4d711","en":"The peopling of Patagonia","zh":"巴塔哥尼亚的人类迁徙","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"历史"},{"id":"ee09bbfd9817","en":"The Animal Connection","zh":"动物联结","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"72ae890297cf","en":"Looking for inspiration","zh":"寻找灵感","part":"P3","highlight":false,"displayTypes":["tf","fill","match"],"types":["fill","match","tf"],"paragraphCount":10,"topic":"心理"},{"id":"f85b0fb636f0","en":"The value of literary prizes","zh":"文学奖项的价值","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":6,"topic":"文化"},{"id":"07de22925ecc","en":"Translating a key to international understanding","zh":"翻译的艺术","part":"P3","highlight":false,"aliases":["Translating: a key to international understanding?"],"displayTypes":["contain","mc","fill","match"],"types":["contain","fill","match","mc"],"paragraphCount":8,"topic":"文化"},{"id":"7c8c634032f6","en":"The Analysis of Fear","zh":"猴子恐惧实验","part":"P3","highlight":false,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":6,"topic":"动植物"},{"id":"f017e46a7221","en":"Saving languages","zh":"拯救濒危语言","part":"P3","highlight":false,"displayTypes":["heading","mc","match"],"types":["heading","match","mc"],"paragraphCount":8,"topic":"文化"},{"id":"1a4310c145a9","en":"How did music begin","zh":"音乐起源","part":"P3","highlight":false,"aliases":["How did music begin?"],"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"文化"},{"id":"701abff69656","en":"Graffiti in New York City","zh":"纽约涂鸦","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"c27ce32ed35e","en":"Keeping the Fun in Funfairs","zh":"游乐场设计科学","part":"P3","highlight":false,"displayTypes":["heading","tf","fill"],"types":["fill","heading","tf"],"paragraphCount":7,"topic":"科技"},{"id":"cf7278e2d6d2","en":"The benefits of learning an instrument","zh":"学乐器的好处","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":6,"topic":"教育"},{"id":"1cbcf95969c7","en":"The Exploration of Mars","zh":"火星探索","part":"P3","highlight":false,"displayTypes":["contain","tf","mc"],"types":["contain","mc","tf"],"paragraphCount":8,"topic":"科技"},{"id":"18ef41e4124c","en":"Game theory","zh":"博弈论","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":6,"topic":"经济管理"},{"id":"c4ca4c5292be","en":"Conformity","zh":"从众心理","part":"P3","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"心理"},{"id":"0d27e75a5f49","en":"The science of sleep","zh":"睡眠的科学","part":"P3","highlight":false,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":10,"topic":"医学健康"},{"id":"d9a09f057ea2","en":"The Placebo Effect5","zh":"安慰剂效应","part":"P3","highlight":false,"aliases":["The Placebo Effect"],"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"医学健康"},{"id":"57bd54f938fa","en":"How a prehistoric predator took to the skies","zh":"翼龙飞行","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"a3213f06a8dc","en":"Pacific Navigation and Voyaging","zh":"太平洋航海","part":"P3","highlight":false,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":8,"topic":"历史"},{"id":"6801998ef6b3","en":"Look who was talking","zh":"语言的起源","part":"P3","highlight":false,"displayTypes":["tf","match"],"types":["match","tf"],"paragraphCount":9,"topic":"文化"},{"id":"9637ec0c7a9b","en":"Mystery Drawing","zh":"达芬奇画作","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"文化"},{"id":"f1ad0fb358e9","en":"Investing in the Future","zh":"投资未来","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":7,"topic":"经济管理"},{"id":"aa8f372c9abe","en":"Effect and Cause","zh":"湖泊海啸研究","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"环境"},{"id":"b0d09c463d4e","en":"The Origin of Paper","zh":"造纸术起源","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"科技"},{"id":"bdc228b009e5","en":"Carnivorous plants","zh":"食虫植物","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"1a3da849eb7b","en":"Dust and the American West","zh":"美国西部尘埃","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"环境"},{"id":"fa92c1bf0b64","en":"Sydney Opera House","zh":"悉尼歌剧院","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"文化"},{"id":"bb2a790eebfa","en":"The Slow Food Organization","zh":"慢食运动组织","part":"P1","highlight":true,"displayTypes":["tf","fill","short"],"types":["fill","short","tf"],"paragraphCount":6,"topic":"公共社会"},{"id":"5671bf3f2db3","en":"Triumph of the City","zh":"城市的胜利","part":"P1","highlight":true,"aliases":["Book review: Triumph of the City"],"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"公共社会"},{"id":"39100e1b74ef","en":"The extinction of the cave bear","zh":"洞熊的灭绝","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"动植物"},{"id":"97a197f959e8","en":"An important language development","zh":"楔形文字","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"文化"},{"id":"3fa9f729d772","en":"Tunnelling under the Thames","zh":"泰晤士河隧道","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":6,"topic":"科技"},{"id":"531408ae41da","en":"Why good ideas fail","zh":"TF 公司","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":9,"topic":"经济管理"},{"id":"f769ac38e8b9","en":"The Rise and Fall of Detective Stories","zh":"侦探小说的兴衰","part":"P1","highlight":false,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"文化"},{"id":"2a29a21b8825","en":"The history of the British wool industry","zh":"英国羊毛产业的历史","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"d3f40813a2ba","en":"Wood","zh":"新西兰木材产业","part":"P1","highlight":false,"aliases":["Wood: A Valuable Resource in New Zealand’s Economy"],"displayTypes":["tf","short"],"types":["short","tf"],"paragraphCount":9,"topic":"经济管理"},{"id":"bfb30a34e4a2","en":"The Importance of Business Cards","zh":"名片的重要性","part":"P1","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":8,"topic":"经济管理"},{"id":"cd4b6632bb66","en":"Ambergris","zh":"龙涎香","part":"P1","highlight":true,"displayTypes":["tf","fill","match"],"types":["fill","match","tf"],"paragraphCount":6,"topic":"动植物"},{"id":"f64878625922","en":"A new look for Talbot Park","zh":"奥克兰社区改造","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"公共社会"},{"id":"b12c3a769828","en":"Introduction to a book about the assessment of carbon footprints","zh":"碳足迹","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"环境"},{"id":"f4bca809aedf","en":"A unique golden textile","zh":"蜘蛛丝","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"动植物"},{"id":"bcac5ba6a94a","en":"The origin and development of applause","zh":"掌声的历史","part":"P2","highlight":false,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"文化"},{"id":"4d72773e3bfd","en":"Urban Regeneration","zh":"柏林公园改造","part":"P2","highlight":true,"aliases":["Urban Regeneration: an award-winning redevelopment project in Berlin"],"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":6,"topic":"公共社会"},{"id":"67643473de2d","en":"Jellyfish – The Dominant Species","zh":"水母·海洋中的优势物种","part":"P2","highlight":true,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"动植物"},{"id":"b57fc7dad728","en":"The fashion industry","zh":"时尚产业","part":"P2","highlight":true,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"经济管理"},{"id":"c63281b0c8d4","en":"The importance of being playful","zh":"玩耍的重要性","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"教育"},{"id":"5f389a904d2a","en":"Biomimicry","zh":"仿生学","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"科技"},{"id":"7783bd57ac3d","en":"A study of western celebrity","zh":"西方名人","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":7,"topic":"文化"},{"id":"14394ba020f2","en":"Understanding climate change","zh":"理解气候变化","part":"P2","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":9,"topic":"环境"},{"id":"2d2db39a882d","en":"The fascinating world of attine ants","zh":"切叶蚁","part":"P2","highlight":false,"displayTypes":["contain","mc","match"],"types":["contain","match","mc"],"paragraphCount":8,"topic":"动植物"},{"id":"f7ea17be32b9","en":"Should we stop eating meat","zh":"是否应该吃素","part":"P2","highlight":false,"aliases":["Should we stop eating meat?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":9,"topic":"环境"},{"id":"a18bb285e693","en":"The Importance of Law","zh":"法律的意义","part":"P2","highlight":true,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":6,"topic":"公共社会"},{"id":"6dcbcd90ef1a","en":"Who wrote Shakespeare's plays","zh":"莎士比亚","part":"P2","highlight":true,"aliases":["Who wrote Shakespeare's plays?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"文化"},{"id":"27fbc08a69a7","en":"Nanotechnology the science of the very small","zh":"纳米科技","part":"P2","highlight":true,"aliases":["Nanotechnology: the science of the very small"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"科技"},{"id":"e061d15443b1","en":"The Myth of the Eight-hour Sleep","zh":"八小时睡眠","part":"P2","highlight":false,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":5,"topic":"医学健康"},{"id":"24b46cee67db","en":"Muscle Loss","zh":"肌肉流失","part":"P2","highlight":true,"displayTypes":[],"types":["reading"],"paragraphCount":8,"topic":"医学健康"},{"id":"81cd3863a2ef","en":"Australia’s camouflaged creatures","zh":"澳洲伪装生物","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"动植物"},{"id":"c21ff595bf27","en":"Surviving city life","zh":"动物适应城市","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":6,"topic":"动植物"},{"id":"6aca547c47e8","en":"Mind Music","zh":"脑海中的音乐(心灵音乐)","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"心理"},{"id":"d2b953639c8d","en":"Stress Less","zh":"工作压力","part":"P2","highlight":true,"displayTypes":["mc","fill","match"],"types":["fill","match","mc"],"paragraphCount":8,"topic":"医学健康"},{"id":"a7913639bc4d","en":"How to be Happy","zh":"如何获得幸福","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"心理"},{"id":"224847128a91","en":"Learning from the Romans","zh":"罗马混凝土","part":"P2","highlight":false,"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"科技"},{"id":"03a7672ae460","en":"Decision Fatigue","zh":"决策疲劳","part":"P2","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":7,"topic":"心理"},{"id":"d1b4b1060599","en":"Mammoth Kill","zh":"猛犸象的灭绝","part":"P2","highlight":false,"displayTypes":["fill","match"],"types":["fill","match"],"paragraphCount":7,"topic":"动植物"},{"id":"93a1129cf190","en":"How Well Do We Concentrate","zh":"多任务处理","part":"P2","highlight":false,"aliases":["How Well Do We Concentrate?"],"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":6,"topic":"心理"},{"id":"ac9b2905a18c","en":"Coins – the first form of money","zh":"硬币起源","part":"P2","highlight":true,"displayTypes":["heading","mc","fill"],"types":["fill","heading","mc"],"paragraphCount":7,"topic":"经济管理"},{"id":"d02e59852907","en":"The plan to bring an asteroid to Earth","zh":"捕获小行星","part":"P2","highlight":true,"displayTypes":["heading","fill","match"],"types":["fill","heading","match"],"paragraphCount":5,"topic":"科技"},{"id":"b00b6d9be93d","en":"Sign, Baby, Sign!","zh":"美国手语","part":"P3","highlight":true,"displayTypes":["contain","tf"],"types":["contain","tf"],"paragraphCount":7,"topic":"文化"},{"id":"41bfc6b7eb39","en":"Whale Culture","zh":"鲸鱼文化","part":"P3","highlight":true,"displayTypes":["contain","tf","mc","fill"],"types":["contain","fill","mc","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"7ab84a3f882b","en":"The Robbers Cave Study","zh":"(山洞)群体行为实验","part":"P3","highlight":true,"displayTypes":["mc","fill"],"types":["fill","mc"],"paragraphCount":9,"topic":"心理"},{"id":"91983e21eb4c","en":"Marketing and the information age","zh":"信息时代营销","part":"P3","highlight":true,"displayTypes":["contain","tf","fill"],"types":["contain","fill","tf"],"paragraphCount":8,"topic":"经济管理"},{"id":"2d288111d61a","en":"Who looks after the children in today's Britain","zh":"育儿分工","part":"P3","highlight":true,"aliases":["Who looks after the children in today's Britain?"],"displayTypes":["contain","mc","fill"],"types":["contain","fill","mc"],"paragraphCount":7,"topic":"公共社会"},{"id":"080a43bb3686","en":"Images and Places","zh":"风景与印记","part":"P3","highlight":true,"displayTypes":["heading","mc","match"],"types":["heading","match","mc"],"paragraphCount":6,"topic":"心理"},{"id":"0ef170a5ce80","en":"The Costs of Brand Loyalty","zh":"品牌忠诚的代价","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"经济管理"},{"id":"75cbcd111be1","en":"Termite Mounds","zh":"白蚁丘","part":"P3","highlight":true,"displayTypes":["heading","tf","fill"],"types":["fill","heading","tf"],"paragraphCount":7,"topic":"动植物"},{"id":"96a5108363b6","en":"Star Performers","zh":"明星员工","part":"P3","highlight":true,"displayTypes":["contain","tf","short"],"types":["contain","short","tf"],"paragraphCount":6,"topic":"经济管理"},{"id":"62dc67d36c27","en":"Marketing and mind control","zh":"营销心理学","part":"P3","highlight":true,"displayTypes":["tf","mc","ending"],"types":["ending","match","mc","tf"],"paragraphCount":12,"topic":"经济管理"},{"id":"1c1f157c0f54","en":"Sea Change for Salinity","zh":"土地盐碱化","part":"P3","highlight":true,"displayTypes":["contain","mc","match"],"types":["contain","match","mc"],"paragraphCount":8,"topic":"环境"},{"id":"276adac58d52","en":"Mercator - The Map Maker","zh":"地理制图师","part":"P3","highlight":true,"displayTypes":["tf","fill"],"types":["fill","tf"],"paragraphCount":10,"topic":"科技"},{"id":"ec42340c5e62","en":"Charles Darwin and Evolutionary Psychology","zh":"进化心理学","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":6,"topic":"心理"},{"id":"405d400ad850","en":"Songs of Ourselves","zh":"属于我们自己的歌","part":"P3","highlight":true,"aliases":["Music: Language We All Speak","音乐是我们共同的语言","Song of Ourselves","音乐语言"],"displayTypes":["heading","match","mc"],"types":["heading","match","mc"],"paragraphCount":5,"topic":"文化"},{"id":"e74564320f58","en":"Australia’s Megafauna Controversy","zh":"巨兽灭绝","part":"P3","highlight":true,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":8,"topic":"动植物"},{"id":"de45e2bd285d","en":"Inside the mind of a fan","zh":"观赛心境","part":"P3","highlight":true,"displayTypes":["contain","tf","mc"],"types":["contain","mc","tf"],"paragraphCount":6,"topic":"心理"},{"id":"db503c4aaf25","en":"Looking at daily life in ancient Rome","zh":"古罗马的日常","part":"P3","highlight":false,"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":6,"topic":"历史"},{"id":"acf4a21b88da","en":"Neanderthal Technology","zh":"尼安德特人的生存技艺","part":"P3","highlight":true,"displayTypes":["heading","mc","fill","match"],"types":["fill","heading","match","mc"],"paragraphCount":5,"topic":"历史"},{"id":"999accffc25d","en":"On art and artists","zh":"艺术与艺术家","part":"P3","highlight":true,"displayTypes":["contain","fill","match"],"types":["contain","fill","match"],"paragraphCount":8,"topic":"文化"},{"id":"origins-of-money","en":"The controversy about the origins of money","zh":"亚当·斯密与货币起源","part":"P3","highlight":true,"aliases":["亚当斯密与货币起源","货币起源之争"],"displayTypes":["tf","mc","fill"],"types":["fill","mc","tf"],"paragraphCount":6,"topic":"经济管理"},{"id":"synaesthesia","en":"Synaesthesia","zh":"联觉","part":"P3","highlight":false,"aliases":["Synesthesia","通感"],"displayTypes":["contain","tf","fill"],"types":["contain","fill","tf"],"paragraphCount":7,"topic":"心理"},{"id":"future-of-the-worlds-language","en":"The future of the World's Language","zh":"世界语言的未来","part":"P3","highlight":false,"aliases":["The Future of the World's Languages","The Future of World Languages","Mark Turin","Thangmi","WOLP"],"displayTypes":["fill","tf","mc"],"types":["fill","mc","tf"],"paragraphCount":11,"topic":"文化"},{"id":"we-should-live-in-cities","en":"We Should Live in Cities","zh":"我们应该住在城市里","part":"P3","highlight":false,"aliases":["我们应该生活在城市里","Leon Holbrook","Ted Searle"],"displayTypes":[],"types":["reading"],"paragraphCount":4,"sourceKind":"background","studyGroupCount":4,"relatedReading":{"id":"54abe9746994","title":"城市的辩论"},"topic":"公共社会"},{"id":"internal-promotion-or-external-hiring","en":"Should top managers be promoted from within the company, or hired from outside?","zh":"企业高管应该从内部提拔，还是从外部聘用？","part":"P2","highlight":false,"aliases":["Internal Promotion or External Hiring","企业高管","高管招聘","内部晋升","外部招聘","人才争夺战","The War for Talent","Enron","安然"],"displayTypes":["contain","fill","tf"],"types":["contain","fill","tf"],"paragraphCount":9,"topic":"经济管理"},{"id":"the-antikythera-mechanism","part":"P3","highlight":false,"en":"The Antikythera Mechanism","zh":"古希腊星盘（安提基特拉机械装置）","aliases":["古希腊星盘","安提基特拉装置","安提基特拉机械","安提凯希拉机械"],"displayTypes":["fill","ending","mc"],"types":["ending","fill","match","mc"],"paragraphCount":7,"topic":"历史"},{"id":"facial-expression-1","part":"P3","highlight":false,"en":"Facial Expression","zh":"面部表情","aliases":["Facial Expression 1","面部表情（一）","面部表情1","埃克曼","Ekman"],"displayTypes":["fill","contain","mc"],"types":["contain","fill","mc"],"paragraphCount":8,"topic":"心理"},{"id":"communicating-styles-and-conflict","en":"Communicating Styles and Conflict","zh":"沟通冲突（四种人格）","part":"P3","highlight":false,"aliases":["四种人格","沟通冲突","沟通风格与冲突","四种气质","Communication Styles and Conflict"],"displayTypes":["heading","tf","mc"],"types":["heading","tf","mc"],"paragraphCount":8,"topic":"心理"}]
+[
+  {
+    "id": "c2472d135025",
+    "en": "A closer examination of a study on verbal and non-verbal messages",
+    "zh": "语言表达研究",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "f44f01dfb75e",
+    "en": "Some views on the use of headphones",
+    "zh": "耳机使用",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "公共社会",
+    "frequency": "高频"
+  },
+  {
+    "id": "382cfc2e8e26",
+    "en": "What makes a musical expert",
+    "zh": "音乐天赋",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "What makes a musical expert?"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "b46388c47d3e",
+    "en": "Flower Power",
+    "zh": "鲜花的力量(花之力)",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "1bc30bc9df44",
+    "en": "Life on Mars",
+    "zh": "火星地球化改造",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "Life on Mars?"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "9cff5ce5fa73",
+    "en": "The Causes of Linguistic Change",
+    "zh": "语音的演变",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "e7d4bf9db8b1",
+    "en": "Does class size matter",
+    "zh": "课堂规模",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "Does Class Size Matter?"
+    ],
+    "displayTypes": [
+      "contain",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "02952140638a",
+    "en": "Living dunes",
+    "zh": "流动沙丘",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "75bbd1cc43ca",
+    "en": "Insect-inspired robots",
+    "zh": "昆虫机器人",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "match",
+      "short"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "short"
+    ],
+    "paragraphCount": 6,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "34c21f499ae9",
+    "en": "Rebranding art museums",
+    "zh": "博物馆品牌重塑",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "fdd29af468f4",
+    "en": "200 Years of Australian Landscapes at the Royal Academy in London",
+    "zh": "澳洲风景展",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "be55e24d9a7a",
+    "en": "Elephant Communication",
+    "zh": "大象交流",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "e9377c4a50c8",
+    "en": "The Significant Role of Mother Tongue in Education",
+    "zh": "母语教育",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "56821a6ae2b0",
+    "en": "The strange world of sight",
+    "zh": "奇异的视觉世界",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "de7138b9c764",
+    "en": "The Fruit Book",
+    "zh": "果实之书",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "87edebf273b7",
+    "en": "Voynich Manuscript",
+    "zh": "伏尼契手稿",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "The Voynich Manuscript"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "e8b04119c304",
+    "en": "Children’s literature studies today",
+    "zh": "儿童文学",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "cda853c3b07a",
+    "en": "Petrol power an eco-revolution",
+    "zh": "交通的革命",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "Petrol power: an eco-revolution?"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "0b29f88e976d",
+    "en": "Improving Patient Safety",
+    "zh": "药品包装设计",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "39163daae313",
+    "en": "The New Zealand writer Margaret Mahy",
+    "zh": "新西兰女作家",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "974bec815c2a",
+    "en": "Science and Filmmaking",
+    "zh": "电影科学(CGI)",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "3a3e5ad6a9e6",
+    "en": "The Art of Deception",
+    "zh": "欺骗的艺术",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "065474713214",
+    "en": "The origin of language",
+    "zh": "语言的起源",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "4ff178a15218",
+    "en": "Jean Piaget (1896–1980)",
+    "zh": "让·皮亚杰",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "4ebd2afa4982",
+    "en": "Robert Louis Stevenson",
+    "zh": "苏格兰作家",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 5,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "49bdde7ae660",
+    "en": "The tuatara – past and future",
+    "zh": "新西兰蜥蜴",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "c39afc3b0590",
+    "en": "When people are ‘deaf’ to music",
+    "zh": "失乐症",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "4c5c44ffedc0",
+    "en": "Research into the effects of different teaching styles",
+    "zh": "教学风格研究",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 9,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "f5bcad7ebed0",
+    "en": "Biophilic Design",
+    "zh": "亲自然设计",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "环境",
+    "frequency": ""
+  },
+  {
+    "id": "9b0d88d06d96",
+    "en": "Playing soccer",
+    "zh": "街头足球",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "c7619f85295b",
+    "en": "New filter promises clean water for millions",
+    "zh": "新型泥土净水器",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "248b3d39aaa3",
+    "en": "Bird Migration",
+    "zh": "鸟类迁徙",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "4ca6cca4ab24",
+    "en": "Early Approaches to Organisational Design",
+    "zh": "组织设计",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "match"
+    ],
+    "types": [
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 10,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "12881d945923",
+    "en": "Roller coaster",
+    "zh": "过山车",
+    "part": "P2",
+    "highlight": true,
+    "aliases": [
+      "Roller coaster: the great fairground attraction"
+    ],
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 12,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "265b189a02cf",
+    "en": "The Constant Evolution of the Humble Tomato",
+    "zh": "番茄的演化",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "ec1e8874a621",
+    "en": "Multi-tasking and the brain",
+    "zh": "大脑与多任务处理",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "51cad92687ec",
+    "en": "The Tasmanian Tiger",
+    "zh": "袋狼",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "866aae8b9768",
+    "en": "Corporate Social Responsibility",
+    "zh": "企业社会责任",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "fe885c05df4e",
+    "en": "Herbal Medicines",
+    "zh": "新西兰草药",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 5,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "a51e93af8666",
+    "en": "The conquest of malaria in Italy",
+    "zh": "意大利疟疾防治",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "7d6a9656bd8d",
+    "en": "Growing more for less",
+    "zh": "卫星农业",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "5c2d4aef984f",
+    "en": "William Gilbert and Magnetism",
+    "zh": "电磁学之父",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "tf",
+      "mc"
+    ],
+    "types": [
+      "heading",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "c5cc6557b544",
+    "en": "The Development of The Silk Industry",
+    "zh": "丝绸产业发展",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "2614be730323",
+    "en": "Rubber",
+    "zh": "橡胶工艺发展史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "5f65ff0d355b",
+    "en": "Fishbourne Roman Palace",
+    "zh": "罗马宫殿",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "1930cae3c776",
+    "en": "Australia’s Airborne Dentists",
+    "zh": "澳洲飞行牙医",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "c9ba628d06ed",
+    "en": "Ahead of its time",
+    "zh": "新西兰头骨",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "c242e6740229",
+    "en": "Sorry—who are you",
+    "zh": "脸盲症",
+    "part": "P1",
+    "highlight": true,
+    "aliases": [
+      "Sorry—who are you?"
+    ],
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "0655a3909a20",
+    "en": "The Impact of the Potato",
+    "zh": "土豆的影响",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "c998d619a0dc",
+    "en": "What Lucy Taught Us",
+    "zh": "露西化石",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "2fe277ca4959",
+    "en": "The Early History of Olive Oil",
+    "zh": "橄榄油的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "91a0f5db3228",
+    "en": "Katherine Mansfield",
+    "zh": "新西兰作家",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "daf8a7e825ca",
+    "en": "A Brief History of Humans and Food",
+    "zh": "人类食物的历史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "35e40d4ff0ce",
+    "en": "Maori Fish Hooks",
+    "zh": "毛利鱼钩",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "tf",
+      "fill"
+    ],
+    "paragraphCount": 10,
+    "topic": "动植物",
+    "aliases": [
+      "Traditional Maori Fish Hooks",
+      "传统毛利鱼钩"
+    ],
+    "versionLabel": "阅读版本",
+    "variants": [
+      [
+        "35e40d4ff0ce",
+        "版本 1 · 段落信息匹配＋判断"
+      ],
+      [
+        "35e40d4ff0ce-v2",
+        "版本 2 · 判断＋笔记填空",
+        {
+          "en": "Traditional Maori Fish Hooks",
+          "zh": "传统毛利鱼钩",
+          "paragraphCount": 7
+        }
+      ]
+    ],
+    "frequency": "高频"
+  },
+  {
+    "id": "a0de1e689206",
+    "en": "The Pearls",
+    "zh": "珍珠",
+    "part": "P1",
+    "highlight": true,
+    "aliases": [
+      "Pearls"
+    ],
+    "displayTypes": [
+      "contain",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "a9c5a2875e30",
+    "en": "A survivor’s story",
+    "zh": "新西兰猫头鹰",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "5303e1c59665",
+    "en": "A Brief History of Tea",
+    "zh": "茶叶简史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "match"
+    ],
+    "types": [
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "a43c698293d7",
+    "en": "Sleep Study on Modern-Day Hunter-Gatherers Dispels Popular Notions",
+    "zh": "部落睡眠研究",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "a15080acec18",
+    "en": "Listening to the Ocean",
+    "zh": "海洋探测",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "mc"
+    ],
+    "types": [
+      "contain",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "1a788a02e99d",
+    "en": "Footprints in the Mud",
+    "zh": "恐龙脚印",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "c1aa9ed30589",
+    "en": "The Development of Plastics",
+    "zh": "塑料的发展史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "0fe15ea74fb0",
+    "en": "The Pyramid of Cestius",
+    "zh": "罗马金字塔",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 5,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "f88afb1550df",
+    "en": "The Blockbuster Phenomenon",
+    "zh": "博物馆爆款现象",
+    "part": "P1",
+    "highlight": true,
+    "aliases": [
+      "The Blockbuster Phenomenon: A New Museum Trend"
+    ],
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "6b5b62965075",
+    "en": "The life of Beatrix Potter",
+    "zh": "彼得兔作家",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "3fa42aa19119",
+    "en": "Building a castle",
+    "zh": "建造城堡",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "b8325ca89510",
+    "en": "Scented Plants",
+    "zh": "植物的味道",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "mc"
+    ],
+    "types": [
+      "contain",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "58f6aadbc0cd",
+    "en": "Report on a university drama project",
+    "zh": "大学戏剧项目报告",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "fb335f2b9f5f",
+    "en": "The nature of Yawning",
+    "zh": "打哈欠的本质",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "168167740939",
+    "en": "The history of the bar code",
+    "zh": "条形码的历史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "957d214eac77",
+    "en": "The history of the guitar",
+    "zh": "吉他的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "ff23e294206a",
+    "en": "The History of Tea",
+    "zh": "茶叶的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 11,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "8072fefccdbf",
+    "en": "The unsung sense",
+    "zh": "被低估的嗅觉",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 12,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "7eda17c7efd8",
+    "en": "Categorizing societies",
+    "zh": "社会分类",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "short"
+    ],
+    "types": [
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "5d249fa70343",
+    "en": "Caral an ancient South American city",
+    "zh": "卡拉尔古城",
+    "part": "P1",
+    "highlight": true,
+    "aliases": [
+      "Caral: an ancient South American city"
+    ],
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "127ca9429795",
+    "en": "An early cultural tourist",
+    "zh": "文化旅人",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "b0eb5d7e6604",
+    "en": "Think Small",
+    "zh": "微观科学",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 5,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "509a4e081ec5",
+    "en": "Advertising Needs Attention",
+    "zh": "广告的吸引力",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "short"
+    ],
+    "types": [
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "ced45e1f9d0d",
+    "en": "Chili peppers",
+    "zh": "辣椒的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "fa82b7364d88",
+    "en": "How to find your way out of a food desert",
+    "zh": "城市食物荒漠",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "5f74a61d1fe3",
+    "en": "Dolls through the ages",
+    "zh": "玩偶的变迁史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 11,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "57351e37c00f",
+    "en": "Thomas Young The last man who knew everything",
+    "zh": "托马斯·杨",
+    "part": "P1",
+    "highlight": false,
+    "aliases": [
+      "Thomas Young: The last man who knew everything"
+    ],
+    "displayTypes": [
+      "tf",
+      "short"
+    ],
+    "types": [
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "fc2aa07cbe0d",
+    "en": "The Tuatara of New Zealand",
+    "zh": "新西兰蜥蜴",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "a957e50550c8",
+    "en": "The Burgess Shale fossils",
+    "zh": "伯吉斯页岩",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "24dacbc46cb5",
+    "en": "Salt",
+    "zh": "盐的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "af3e0b0d8618",
+    "en": "Bovids",
+    "zh": "牛科动物",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "mc",
+      "match",
+      "short"
+    ],
+    "types": [
+      "match",
+      "mc",
+      "short"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "74a236016e96",
+    "en": "Australia’s cane toad problem",
+    "zh": "澳洲蟾蜍",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "cb2bf97e4d98",
+    "en": "The Clipper Races",
+    "zh": "帆船竞速",
+    "part": "P1",
+    "highlight": false,
+    "aliases": [
+      "The Clipper Races: an era of competition between cargo ships"
+    ],
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "0dff4d82469d",
+    "en": "Dyes and fabric dyeing",
+    "zh": "染料的历史",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "历史",
+    "frequency": "高频"
+  },
+  {
+    "id": "d20ed99b267a",
+    "en": "Australian artist Margaret Preston",
+    "zh": "澳大利亚艺术家",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "357082165581",
+    "en": "Sweet Trouble",
+    "zh": "澳洲制糖产业",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "223955640ad3",
+    "en": "Egypt’s ancient boat-builders",
+    "zh": "古埃及造船",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "65a534a3e72f",
+    "en": "Antarctic research",
+    "zh": "南极考察",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "da9bbe11f64d",
+    "en": "The purpose of facial expressions",
+    "zh": "面部表情",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "d803e351cde5",
+    "en": "The Power of Smell",
+    "zh": "嗅觉的力量",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "10b48222edf2",
+    "en": "The economic effect of climate",
+    "zh": "气候对经济的影响",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "901f282a44c9",
+    "en": "Speaking of Nothing",
+    "zh": "闲聊的意义",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "062c446c5903",
+    "en": "The gender gap in New Zealand’s high school examination results",
+    "zh": "新西兰考试成绩的性别差异",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "教育",
+    "frequency": ""
+  },
+  {
+    "id": "871d4304798d",
+    "en": "How are deserts formed",
+    "zh": "沙漠成因",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "tf"
+    ],
+    "types": [
+      "contain",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "b2f88e72f147",
+    "en": "Orientation of Birds",
+    "zh": "鸟类的定位能力",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "1955af51d726",
+    "en": "Ideal Homes",
+    "zh": "理想居所",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "tf"
+    ],
+    "paragraphCount": 11,
+    "topic": "环境",
+    "frequency": ""
+  },
+  {
+    "id": "b4da153cd996",
+    "en": "Skyscraper Farming",
+    "zh": "摩天大楼种植",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "76f848590d27",
+    "en": "Pantomime",
+    "zh": "英式圣诞童话剧",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "253c799a688a",
+    "en": "The history of the Celtic language",
+    "zh": "凯尔特语的历史",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "5bfa885bf971",
+    "en": "The impact of invasive species",
+    "zh": "入侵物种的影响",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "aae401c66413",
+    "en": "Should space be explored by robots or by humans",
+    "zh": "人机太空探索",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Should space be explored by robots or by humans?"
+    ],
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "61e777a2018e",
+    "en": "Born to Trade",
+    "zh": "交易的本能",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 5,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "80922db35b21",
+    "en": "A mechanical friend for children",
+    "zh": "孩子的机器人朋友",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "41b0bd51f968",
+    "en": "Paternity Leave",
+    "zh": "陪产假",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "800e2d7f387d",
+    "en": "Investment in shares versus investment in other assets",
+    "zh": "回报数据分析",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Investment in Shares vs. Investment in Other Assets Which Gives the Greater Gain?"
+    ],
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "c35266f11f4d",
+    "en": "Boring Buildings",
+    "zh": "无聊建筑",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "1190aa6c2c1c",
+    "en": "Insect Decision-Making",
+    "zh": "昆虫决策",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "58a87a8e828b",
+    "en": "Lean Production Innovation",
+    "zh": "精益生产",
+    "part": "P2",
+    "highlight": true,
+    "aliases": [
+      "Lean Production Innovation – In Manufacturing Systems"
+    ],
+    "displayTypes": [
+      "heading",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "b8745af36170",
+    "en": "Intelligent behaviour in birds",
+    "zh": "鸟类智慧行为",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "match"
+    ],
+    "types": [
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "8ae233a66743",
+    "en": "The power of music",
+    "zh": "音乐的力量",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 9,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "19c5cddd6691",
+    "en": "Keeping the water away",
+    "zh": "洪水防控",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "e90aa3df89ed",
+    "en": "Why do we need the arts",
+    "zh": "艺术的意义",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Why do we need the arts?"
+    ],
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "244ce3093379",
+    "en": "Why Do We Need Sleep",
+    "zh": "睡眠的目的",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Why Do We Need Sleep?"
+    ],
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "1f6a006a540f",
+    "en": "The dingo debate",
+    "zh": "澳洲野犬_澳洲野狗",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "2d9e471b61a5",
+    "en": "Will Eating Less Make You Live Longer",
+    "zh": "节食与长寿",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Will Eating Less Make You Live Longer?"
+    ],
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 9,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "9ab64c643ec2",
+    "en": "Solving the problem of waste disposal",
+    "zh": "垃圾处理",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "4dbd6ff87e8b",
+    "en": "How the Petri dish supports scientific advances",
+    "zh": "培养皿",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "2e160e4e36aa",
+    "en": "What is an unfair advantage in sport",
+    "zh": "不公平优势",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "What is an unfair advantage in sport?"
+    ],
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "04deeb2f6abf",
+    "en": "The return of monkey life",
+    "zh": "猴群回归",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "f528cfe8d008",
+    "en": "Travelling Plants",
+    "zh": "植物旅行",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 15,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "713b4b5542ec",
+    "en": "Movement Underwater",
+    "zh": "水下运动",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "c95f17b57499",
+    "en": "Music soothes and awes",
+    "zh": "音乐疗愈",
+    "part": "P3",
+    "highlight": false,
+    "aliases": [
+      "Music soothes and awes – and may help us heal"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "33b53b8832b8",
+    "en": "Mirror",
+    "zh": "镜子研究",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "895685ee53b6",
+    "en": "Crossing the Threshold",
+    "zh": "奥克兰美术馆",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "0e3a23f3688d",
+    "en": "Tasmania’s Museum of Old and New Art",
+    "zh": "塔斯马尼亚古今艺术博物馆 MONA",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "4cf773e78ad1",
+    "en": "The Long Road to Artificial Intelligence",
+    "zh": "人工智能之路",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "3f18d236bf0f",
+    "en": "Learning to be bilingual",
+    "zh": "双语学习",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "教育",
+    "frequency": ""
+  },
+  {
+    "id": "d638a0c1c6a4",
+    "en": "Book Review The Discovery of Slowness",
+    "zh": "富兰克林(慢的发现)",
+    "part": "P3",
+    "highlight": false,
+    "aliases": [
+      "Book Review: The Discovery of Slowness by Sten Nadolny,"
+    ],
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "b841e4528322",
+    "en": "Video Games’ Unexpected Benefits to the Human Brain",
+    "zh": "电子游戏的好处",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "c9555df335cb",
+    "en": "Decisions, Decisions",
+    "zh": "决策之间",
+    "part": "P3",
+    "highlight": false,
+    "aliases": [
+      "Decisions, decisions!"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 12,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "cd714f29b4b6",
+    "en": "What is social history",
+    "zh": "社会史",
+    "part": "P3",
+    "highlight": true,
+    "aliases": [
+      "What is social history?"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 11,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "afa8a6ef8e98",
+    "en": "Innovation in Business",
+    "zh": "商业创新",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "298094f3328d",
+    "en": "Grimm’s Fairy Tales",
+    "zh": "格林童话",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "1b1decf5c1ad",
+    "en": "Child’s Play in Medieval England",
+    "zh": "中世纪的游戏",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "fed23293da3d",
+    "en": "Unlocking the mystery of dreams",
+    "zh": "梦的解析",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "5ae30ee18ae2",
+    "en": "Yawning",
+    "zh": "打哈欠",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "f4cc258863eb",
+    "en": "The fluoridation controversy",
+    "zh": "氟化水争议",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "96ae0fe6a851",
+    "en": "Humanities and the health professional",
+    "zh": "人文医学",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "e373d83374fd",
+    "en": "The hazards of multitasking",
+    "zh": "多任务处理",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "cbd6554ed5fb",
+    "en": "Let’s teach them how to teach",
+    "zh": "教他们如何教学",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 11,
+    "topic": "教育",
+    "frequency": ""
+  },
+  {
+    "id": "cfed24b450dd",
+    "en": "Language Strategy in Multinational Companies",
+    "zh": "跨国公司语言策略",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "short"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "short"
+    ],
+    "paragraphCount": 6,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "58d8b1c4d711",
+    "en": "The peopling of Patagonia",
+    "zh": "巴塔哥尼亚的人类迁徙",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "ee09bbfd9817",
+    "en": "The Animal Connection",
+    "zh": "动物联结",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "72ae890297cf",
+    "en": "Looking for inspiration",
+    "zh": "寻找灵感",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "f85b0fb636f0",
+    "en": "The value of literary prizes",
+    "zh": "文学奖项的价值",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "07de22925ecc",
+    "en": "Translating a key to international understanding",
+    "zh": "翻译的艺术",
+    "part": "P3",
+    "highlight": false,
+    "aliases": [
+      "Translating: a key to international understanding?"
+    ],
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "7c8c634032f6",
+    "en": "The Analysis of Fear",
+    "zh": "猴子恐惧实验",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "f017e46a7221",
+    "en": "Saving languages",
+    "zh": "拯救濒危语言",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "heading",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "1a4310c145a9",
+    "en": "How did music begin",
+    "zh": "音乐起源",
+    "part": "P3",
+    "highlight": false,
+    "aliases": [
+      "How did music begin?"
+    ],
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "c27ce32ed35e",
+    "en": "Keeping the Fun in Funfairs",
+    "zh": "游乐场设计科学",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "cf7278e2d6d2",
+    "en": "The benefits of learning an instrument",
+    "zh": "学乐器的好处",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "教育",
+    "frequency": ""
+  },
+  {
+    "id": "1cbcf95969c7",
+    "en": "The Exploration of Mars",
+    "zh": "火星探索",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "mc"
+    ],
+    "types": [
+      "contain",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "18ef41e4124c",
+    "en": "Game theory",
+    "zh": "博弈论",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "c4ca4c5292be",
+    "en": "Conformity",
+    "zh": "从众心理",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "0d27e75a5f49",
+    "en": "The science of sleep",
+    "zh": "睡眠的科学",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 10,
+    "topic": "医学健康",
+    "frequency": ""
+  },
+  {
+    "id": "a3213f06a8dc",
+    "en": "Pacific Navigation and Voyaging",
+    "zh": "太平洋航海",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "ending"
+    ],
+    "types": [
+      "ending",
+      "match",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "f1ad0fb358e9",
+    "en": "Investing in the Future",
+    "zh": "投资未来",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "aa8f372c9abe",
+    "en": "Effect and Cause",
+    "zh": "湖泊海啸研究",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "环境",
+    "frequency": ""
+  },
+  {
+    "id": "b0d09c463d4e",
+    "en": "The Origin of Paper",
+    "zh": "造纸术起源",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "bdc228b009e5",
+    "en": "Carnivorous plants",
+    "zh": "食虫植物",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "1a3da849eb7b",
+    "en": "Dust and the American West",
+    "zh": "美国西部尘埃",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "fa92c1bf0b64",
+    "en": "Sydney Opera House",
+    "zh": "悉尼歌剧院",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "bb2a790eebfa",
+    "en": "The Slow Food Organization",
+    "zh": "慢食运动组织",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill",
+      "short"
+    ],
+    "types": [
+      "fill",
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "5671bf3f2db3",
+    "en": "Triumph of the City",
+    "zh": "城市的胜利",
+    "part": "P1",
+    "highlight": true,
+    "aliases": [
+      "Book review: Triumph of the City"
+    ],
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "公共社会",
+    "frequency": ""
+  },
+  {
+    "id": "39100e1b74ef",
+    "en": "The extinction of the cave bear",
+    "zh": "洞熊的灭绝",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "动植物",
+    "frequency": ""
+  },
+  {
+    "id": "97a197f959e8",
+    "en": "An important language development",
+    "zh": "楔形文字",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "3fa9f729d772",
+    "en": "Tunnelling under the Thames",
+    "zh": "泰晤士河隧道",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "531408ae41da",
+    "en": "Why good ideas fail",
+    "zh": "TF 公司",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "f769ac38e8b9",
+    "en": "The Rise and Fall of Detective Stories",
+    "zh": "侦探小说的兴衰",
+    "part": "P1",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "文化",
+    "frequency": ""
+  },
+  {
+    "id": "2a29a21b8825",
+    "en": "The history of the British wool industry",
+    "zh": "英国羊毛产业的历史",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "d3f40813a2ba",
+    "en": "Wood",
+    "zh": "新西兰木材产业",
+    "part": "P1",
+    "highlight": false,
+    "aliases": [
+      "Wood: A Valuable Resource in New Zealand’s Economy"
+    ],
+    "displayTypes": [
+      "tf",
+      "short"
+    ],
+    "types": [
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "bfb30a34e4a2",
+    "en": "The Importance of Business Cards",
+    "zh": "名片的重要性",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "cd4b6632bb66",
+    "en": "Ambergris",
+    "zh": "龙涎香",
+    "part": "P1",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "f64878625922",
+    "en": "A new look for Talbot Park",
+    "zh": "奥克兰社区改造",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "公共社会",
+    "frequency": "高频"
+  },
+  {
+    "id": "f4bca809aedf",
+    "en": "A unique golden textile",
+    "zh": "蜘蛛丝",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "4d72773e3bfd",
+    "en": "Urban Regeneration",
+    "zh": "柏林公园改造",
+    "part": "P2",
+    "highlight": true,
+    "aliases": [
+      "Urban Regeneration: an award-winning redevelopment project in Berlin"
+    ],
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": "高频"
+  },
+  {
+    "id": "67643473de2d",
+    "en": "Jellyfish – The Dominant Species",
+    "zh": "水母·海洋中的优势物种",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "b57fc7dad728",
+    "en": "The fashion industry",
+    "zh": "时尚产业",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "c63281b0c8d4",
+    "en": "The importance of being playful",
+    "zh": "玩耍的重要性",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "教育",
+    "frequency": "高频"
+  },
+  {
+    "id": "5f389a904d2a",
+    "en": "Biomimicry",
+    "zh": "仿生学",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "7783bd57ac3d",
+    "en": "A study of western celebrity",
+    "zh": "西方名人",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "14394ba020f2",
+    "en": "Understanding climate change",
+    "zh": "理解气候变化",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 9,
+    "topic": "环境",
+    "frequency": ""
+  },
+  {
+    "id": "2d2db39a882d",
+    "en": "The fascinating world of attine ants",
+    "zh": "切叶蚁",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "f7ea17be32b9",
+    "en": "Should we stop eating meat",
+    "zh": "是否应该吃素",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "Should we stop eating meat?"
+    ],
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 9,
+    "topic": "环境",
+    "frequency": "高频"
+  },
+  {
+    "id": "a18bb285e693",
+    "en": "The Importance of Law",
+    "zh": "法律的意义",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "公共社会",
+    "frequency": "高频"
+  },
+  {
+    "id": "6dcbcd90ef1a",
+    "en": "Who wrote Shakespeare's plays",
+    "zh": "莎士比亚",
+    "part": "P2",
+    "highlight": true,
+    "aliases": [
+      "Who wrote Shakespeare's plays?"
+    ],
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "e061d15443b1",
+    "en": "The Myth of the Eight-hour Sleep",
+    "zh": "八小时睡眠",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 5,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "24b46cee67db",
+    "en": "Muscle Loss",
+    "zh": "肌肉流失",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [],
+    "types": [
+      "reading"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "81cd3863a2ef",
+    "en": "Australia’s camouflaged creatures",
+    "zh": "澳洲伪装生物",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "c21ff595bf27",
+    "en": "Surviving city life",
+    "zh": "动物适应城市",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "6aca547c47e8",
+    "en": "Mind Music",
+    "zh": "脑海中的音乐(心灵音乐)",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 8,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "d2b953639c8d",
+    "en": "Stress Less",
+    "zh": "工作压力",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "医学健康",
+    "frequency": "高频"
+  },
+  {
+    "id": "a7913639bc4d",
+    "en": "How to be Happy",
+    "zh": "如何获得幸福",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "224847128a91",
+    "en": "Learning from the Romans",
+    "zh": "罗马混凝土",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 7,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "03a7672ae460",
+    "en": "Decision Fatigue",
+    "zh": "决策疲劳",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "d1b4b1060599",
+    "en": "Mammoth Kill",
+    "zh": "猛犸象的灭绝",
+    "part": "P2",
+    "highlight": false,
+    "displayTypes": [
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "93a1129cf190",
+    "en": "How Well Do We Concentrate",
+    "zh": "多任务处理",
+    "part": "P2",
+    "highlight": false,
+    "aliases": [
+      "How Well Do We Concentrate?"
+    ],
+    "displayTypes": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "match"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "d02e59852907",
+    "en": "The plan to bring an asteroid to Earth",
+    "zh": "捕获小行星",
+    "part": "P2",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match"
+    ],
+    "paragraphCount": 5,
+    "topic": "科技",
+    "frequency": "高频"
+  },
+  {
+    "id": "b00b6d9be93d",
+    "en": "Sign, Baby, Sign!",
+    "zh": "美国手语",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf"
+    ],
+    "types": [
+      "contain",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "文化",
+    "frequency": "高频"
+  },
+  {
+    "id": "41bfc6b7eb39",
+    "en": "Whale Culture",
+    "zh": "鲸鱼文化",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "7ab84a3f882b",
+    "en": "The Robbers Cave Study",
+    "zh": "(山洞)群体行为实验",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc"
+    ],
+    "paragraphCount": 9,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "91983e21eb4c",
+    "en": "Marketing and the information age",
+    "zh": "信息时代营销",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "contain",
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "080a43bb3686",
+    "en": "Images and Places",
+    "zh": "风景与印记",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "heading",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "0ef170a5ce80",
+    "en": "The Costs of Brand Loyalty",
+    "zh": "品牌忠诚的代价",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "经济管理",
+    "frequency": ""
+  },
+  {
+    "id": "75cbcd111be1",
+    "en": "Termite Mounds",
+    "zh": "白蚁丘",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "tf"
+    ],
+    "paragraphCount": 7,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "96a5108363b6",
+    "en": "Star Performers",
+    "zh": "明星员工",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "short"
+    ],
+    "types": [
+      "contain",
+      "short",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "经济管理",
+    "frequency": "高频"
+  },
+  {
+    "id": "1c1f157c0f54",
+    "en": "Sea Change for Salinity",
+    "zh": "土地盐碱化",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "mc",
+      "match"
+    ],
+    "types": [
+      "contain",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 8,
+    "topic": "环境",
+    "frequency": ""
+  },
+  {
+    "id": "276adac58d52",
+    "en": "Mercator - The Map Maker",
+    "zh": "地理制图师",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "tf"
+    ],
+    "paragraphCount": 10,
+    "topic": "科技",
+    "frequency": ""
+  },
+  {
+    "id": "ec42340c5e62",
+    "en": "Charles Darwin and Evolutionary Psychology",
+    "zh": "进化心理学",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": "高频"
+  },
+  {
+    "id": "e74564320f58",
+    "en": "Australia’s Megafauna Controversy",
+    "zh": "巨兽灭绝",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 8,
+    "topic": "动植物",
+    "frequency": "高频"
+  },
+  {
+    "id": "de45e2bd285d",
+    "en": "Inside the mind of a fan",
+    "zh": "观赛心境",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "contain",
+      "tf",
+      "mc"
+    ],
+    "types": [
+      "contain",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "心理",
+    "frequency": ""
+  },
+  {
+    "id": "db503c4aaf25",
+    "en": "Looking at daily life in ancient Rome",
+    "zh": "古罗马的日常",
+    "part": "P3",
+    "highlight": false,
+    "displayTypes": [
+      "tf",
+      "mc",
+      "fill"
+    ],
+    "types": [
+      "fill",
+      "mc",
+      "tf"
+    ],
+    "paragraphCount": 6,
+    "topic": "历史",
+    "frequency": ""
+  },
+  {
+    "id": "acf4a21b88da",
+    "en": "Neanderthal Technology",
+    "zh": "尼安德特人的生存技艺",
+    "part": "P3",
+    "highlight": true,
+    "displayTypes": [
+      "heading",
+      "mc",
+      "fill",
+      "match"
+    ],
+    "types": [
+      "fill",
+      "heading",
+      "match",
+      "mc"
+    ],
+    "paragraphCount": 5,
+    "topic": "历史",
+    "frequency": "高频"
+  }
+]
