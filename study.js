@@ -1,0 +1,383 @@
+import {icon,esc,url,labelRef,partStamp,safeGet,safeSet} from './ui.js';
+const groupNames={heading:'Heading · 段落标题',contain:'Contain · 段落信息匹配',mc:'选择题',tf:'判断题 · T / F / NG',yn:'观点判断 · Y / N / NG',fill:'填空题',wordbank:'选词填空',short:'简答题',ending:'句尾匹配',match:'信息配对'};
+const shortNames={diagram:'图示标注',heading:'Heading',contain:'Contain',mc:'选择',tf:'T / F / NG',yn:'Y / N / NG',ynng:'Y / N / NG',fill:'填空',wordbank:'选词',short:'简答',ending:'句尾匹配',match:'配对'};
+const groupHints={heading:'从段落要点回想正确标题。',contain:'从题干中的细节回想它出现的段落。',mc:'点开题干，查看正确选项的中英文。',tf:'对照原文的事实，检查对象、范围和时间。',yn:'判断陈述是否符合作者的观点。',fill:'看保留空格的中文，回想英文原词。',wordbank:'根据中文空格回想英文词库中的答案。',short:'先用中文回想，再检查英文答案。',ending:'读完句首，回想能使原意完整的句尾。',match:'从题干的观点或特征定位对应的人物、地点或类别。'};
+const zhTitles={article:'文章+题目',questions:'文章+题目',language:'语言考点'};
+const referenceRevision=4;
+let showTranslation = safeGet('ruby.ielts.show-translation.v1', false);
+let questionOpen=new Map();
+const openHeadings = new Map();
+
+function addr(ref,note){if(!ref)return '';const [p,s]=ref.split('.');return note.paragraphs.find(x=>x.id===p)?.sentences[Number(s)-1]?.[0]||''}
+function loc(id,ref,returnTo,from='questions'){if(!ref)return '';return `<a class="ref-link" href="${esc(url(id,'article',{at:ref,rev:referenceRevision,back:returnTo,from}))}">${icon('pin')}${esc(labelRef(ref))}</a>`}
+function jumpLink(target,txt){return `<button type="button" class="q-shortcut" data-scroll="${esc(target)}">${esc(txt)}</button>`}
+
+function bilingualLine([english, chinese], ref, selected, returnLink = '', heading = false) {
+  const tag = heading ? 'h3' : 'span';
+  const classes = ['sentence', heading && 'source-subheading', ref === selected && 'hit'].filter(Boolean).join(' ');
+  const zhClass = showTranslation ? 'zh-line' : 'zh-line hidden-zh-line';
+  return `<div id="s-${esc(ref)}" class="${classes}"><${tag} class="en-line" lang="en">${esc(english)}</${tag}><div class="${zhClass}">${esc(chinese)}</div>${ref === selected ? returnLink : ''}</div>`;
+}
+
+function translationToggle() {
+  const pressed = showTranslation ? 'true' : 'false';
+  const label = showTranslation ? '隐藏译文' : '显示译文';
+  return `<button type="button" class="btn translation-toggle" data-translation-toggle aria-pressed="${pressed}">${label}</button>`;
+}
+
+function paragraphGist(paragraph, inDirectory = false) {
+  const gist = paragraph.gist || paragraph.brief;
+  if (!gist) return '';
+  const ref = labelRef(paragraph.id);
+  const title = inDirectory ? [ref, paragraph.role].filter(Boolean).join(' · ') : '本段大意';
+  const label = inDirectory ? ref + '的段落大意' : '本段大意，' + ref;
+  return `<details class="${inDirectory ? 'directory-gist' : 'paragraph-gist'}"><summary aria-label="${esc(label)}"><span>${esc(title)}</span>${icon('chevron')}</summary><p>${esc(gist)}</p></details>`;
+}
+
+function beforeText(params, id) {
+  const back = params.get('back');
+  if (!back) return '';
+  const from = params.get('from') === 'language' ? 'language' : 'questions';
+  let label = '回到 Q' + back.replace(/^q-/, '');
+  if (from === 'language') label = back.startsWith('vocab-') ? '回到这个词条' : '回到语言考点';
+  else if (back.startsWith('heading-options')) label = '回到标题列表';
+  else if (back.startsWith('heading-flow')) label = '回到行文流程';
+  return `<a class="jumpback" href="${esc(url(id, from, {at: back}))}">${icon('rotate')}${esc(label)}</a>`;
+}
+
+function supplementaryBlock(title, lines, prefix, selected) {
+  if (!lines?.length) return '';
+  const content = lines.map((line, i) => bilingualLine(line, prefix + '.' + (i + 1), selected)).join(' ');
+  return `<section class="passage-lead"><h3>${esc(title)}</h3>${content}</section>`;
+}
+
+function paragraphHeadingOptions(groups) {
+  const matches = new Map();
+  for (const group of groups) {
+    if (group.type !== 'heading') continue;
+    for (const option of group.options || []) {
+      if (option[3]) matches.set(option[3], option);
+    }
+  }
+  return matches;
+}
+
+function paragraphHeadingControl(id, visible) {
+  const verb = visible ? '隐藏' : '显示';
+  return `<button type="button" class="heading-toggle" data-heading-toggle="${esc(id)}" aria-expanded="${visible}" aria-controls="matched-heading-${esc(id)}" aria-label="${verb}${esc(labelRef(id))}的匹配标题">${verb}标题</button>`;
+}
+
+function renderPassageParagraph(paragraph, selected, returnLink, match, visible = false) {
+  const {id, role, sectionTitle, sentences, dialogueTurns} = paragraph;
+  const heading = sectionTitle ? bilingualLine(sectionTitle, 'section.' + id, selected, returnLink, true) : '';
+  const lines = sentences.map((sentence, i) => bilingualLine(sentence, id + '.' + (i + 1), selected, returnLink));
+  let body = lines.join(' ');
+  if (dialogueTurns?.length) {
+    const turns = dialogueTurns.map((first, i) => {
+      const end = i + 1 < dialogueTurns.length ? dialogueTurns[i + 1] - 1 : lines.length;
+      return `<div class="dialogue-turn">${lines.slice(first - 1, end).join(' ')}</div>`;
+    });
+    body = lines.slice(0, dialogueTurns[0] - 1).join(' ') + `<blockquote class="passage-dialogue">${turns.join('')}</blockquote>`;
+  } else if (paragraph.paragraphBreaks?.length) {
+    const starts = [1, ...paragraph.paragraphBreaks];
+    body = starts.map((first, i) => {
+      const end = i + 1 < starts.length ? starts[i + 1] - 1 : lines.length;
+      return `<div class="source-paragraph">${lines.slice(first - 1, end).join(' ')}</div>`;
+    }).join('');
+  }
+  const toggle = match ? paragraphHeadingControl(id, visible) : '';
+  const matchedTitle = match ? `<div id="matched-heading-${esc(id)}" class="matched-heading"${visible ? '' : ' hidden'}>
+    <span class="heading-number">${esc(match[0])}</span>
+    <span><strong lang="en">${esc(match[1])}</strong><span class="heading-translation">${esc(match[2])}</span></span>
+  </div>` : '';
+  return `<section class="passage-section" id="p-${esc(id)}">${heading}<div class="paragraph-bar"><h3 class="para-title"><span class="para-id">${esc(id)}</span>${esc(role)}</h3>${toggle}</div>${matchedTitle}<div>${body}</div>${paragraphGist(paragraph)}</section>`;
+}
+
+function renderLogicStep([span, action], index, grouped) {
+  if (!span) return `<div class="flow-step"><b>${index + 1}</b><span>${esc(action)}</span></div>`;
+  const firstParagraph = span.split(/[–—-]/)[0];
+  const label = grouped ? `第 ${span} 段` : span;
+  return `<button type="button" data-scroll="p-${esc(firstParagraph)}"><b>${esc(label)}</b><span>${esc(action)}</span></button>`;
+}
+
+function renderPassageOnly(a, n, params) {
+  const paragraphs = n.paragraphs;
+  const selected = params.get('at') || '';
+  const lead = supplementaryBlock('导语', n.lead, 'lead', selected);
+  const notes = supplementaryBlock('原文注释', n.footnotes, 'note', selected);
+  const returnLink = beforeText(params, a.id);
+  const matches = paragraphHeadingOptions(n.groups);
+  const headingKey = a.variants?.some(([id]) => id === params.get('v')) ? params.get('v') : a.id;
+  const visibleHeadings = openHeadings.get(headingKey);
+  const allVisible = matches.size > 0 && [...matches.keys()].every(id => visibleHeadings?.has(id));
+  const headingControl = matches.size ? `<button type="button" id="heading-all" class="toolbtn" aria-expanded="${allVisible}" aria-controls="${[...matches.keys()].map(id => 'matched-heading-' + esc(id)).join(' ')}">${allVisible ? '隐藏' : '显示'}全部段落标题</button>` : '';
+  const paragraphNote = n.paragraphNote ? `<p class="section-hint">${esc(n.paragraphNote)}</p>` : '';
+  const text = `<section class="study-card para-card" id="passage" data-heading-note="${esc(headingKey)}">
+    <div class="switch-line">
+      <h2 class="source-heading">${n.guideSource ? '分段双语提要' : '文章主体'}</h2>
+      <div class="passage-tools">${translationToggle()}${headingControl}</div>
+    </div>
+    ${paragraphNote}
+    <div id="passage-body" class="${showTranslation ? '' : 'hide-translations'}">${lead}${paragraphs.map(p => renderPassageParagraph(p, selected, returnLink, matches.get(p.id), visibleHeadings?.has(p.id))).join('')}${notes}</div>
+  </section>`;
+  return text;
+}
+
+function headingBank(opts,a,n,bankId){return `<details class="head-library"><summary>${icon('list')} 全部 ${opts.length} 个标题与中文 <span class="chev">${icon('chevron')}</span></summary><div class="head-opts">${opts.map(([num,en,zh,par,ref,why])=>`<div class="opt"><span class="opt-en" lang="en"><b>${esc(num)}</b>${esc(en)}</span><p>${esc(zh)}</p><details><summary>查看匹配或排除理由</summary><p><strong>${par?esc(par)+' 段':'干扰项'}</strong> · ${esc(why)}</p>${ref?`<blockquote class="evidence" lang="en">${esc(addr(ref,n))}</blockquote>${loc(a.id,ref,bankId)}`:''}</details></div>`).join('')}</div></details>`}
+
+function headingFlow(articleId, group, note) {
+  const stages = group.flow || note.logic.map(([, title]) => [[], title, '']);
+  if (!stages.length) return '';
+  const id = 'heading-flow-' + group.anchor;
+  const steps = stages.map(([paragraphs, title, explanation], index) => {
+    const stepId = id + '-' + (index + 1);
+    const first = paragraphs[0];
+    const span = paragraphs.length > 1 ? first + '–' + paragraphs[paragraphs.length - 1] : first;
+    const link = first ? `<a class="flow-ref" href="${esc(url(articleId, 'article', {at: first + '.1', rev: referenceRevision, back: stepId, from: 'questions'}))}">${esc(labelRef(span))}</a>` : '';
+    return `<li id="${esc(stepId)}"><div class="flow-title">${link}<strong>${esc(title)}</strong></div>${explanation ? `<p>${esc(explanation)}</p>` : ''}</li>`;
+  }).join('');
+  return `<section class="heading-flow" id="${esc(id)}" aria-labelledby="${esc(id)}-title"><h4 id="${esc(id)}-title">全文行文流程</h4><ol>${steps}</ol></section>`;
+}
+
+function questionChoices(choices) {
+  if (!choices?.length) return '';
+  const items = choices.map(([label, english, chinese]) =>
+    `<span class="q-choice" role="listitem"><b>${esc(label)}</b><span><span lang="en">${esc(english)}</span><span class="q-zh">${esc(chinese)}</span></span></span>`
+  ).join('');
+  return `<span class="q-choices" role="list" aria-label="备选项">${items}</span>`;
+}
+
+function questionDiagram(figure) {
+  if (!figure) return '';
+  return `<figure class="question-diagram"><a href="${esc(figure.src)}" target="_blank" rel="noopener" aria-label="打开结构图大图（新标签页）"><img src="${esc(figure.src)}" width="${esc(figure.width)}" height="${esc(figure.height)}" alt="${esc(figure.alt)}" loading="lazy"></a><figcaption>${esc(figure.caption)} · 点图可查看大图</figcaption></figure>`;
+}
+
+function summaryContext(group) {
+  if (!group.context?.length) return '';
+  const [title, translation] = group.contextTitle || [];
+  const heading = title ? `<h4><span lang="en">${esc(title)}</span> <small>${esc(translation)}</small></h4>` : '';
+  const english = group.context.map(([en]) => `<p lang="en">${esc(en)}</p>`).join('');
+  const chinese = group.context.map(([, zh]) => `<p>${esc(zh)}</p>`).join('');
+  return `<div class="question-context">${heading}${english}<details class="source-block"><summary>查看摘要中文 ${icon('chevron')}</summary>${chinese}</details></div>`;
+}
+
+function questionCard(a,n,g,q){
+  const qid='q-'+q.no;const key=a.id+':'+(new URLSearchParams(location.hash.split('?')[1]).get('v')||'')+':'+qid;const isOpen=questionOpen.get(key)===true;
+  const headingCue=q.cue?`<span class="heading-cue">${esc(q.cue)}</span>`:'';
+  const clue=q.clue?`<span class="clue-line">定位词　${esc(q.clue)}</span>`:'';
+  const refs = [...new Set([q.ref, ...(q.refs || []), ...(q.correct || []).map(c => c[3])].filter(Boolean))];
+  let answer;
+  if(q.correct){
+    answer=q.correct.map(([ltr,en,zh])=>`<div class="correct-row"><b>${esc(ltr)}</b> <span class="q-en" lang="en">${esc(en)}</span><p>${esc(zh)}</p></div>`).join('');
+  } else {
+    const value=g.type==='contain'?q.answer+' 段':q.answer;
+    const initial=n.questionNote?'参考答案':g.type==='contain'?'所在段落':g.type==='heading'?'正确标题':'答案';
+    const contextOnly=q.contextOnly||q.answer==='NOT GIVEN';
+    const evidenceLabel=q.evidenceLabel||(n.guideSource?'本页段意定位':n.questionNote?'本页背景对照':contextOnly?'相关原文':'');
+    const referenceQuote=q.referenceQuote?`<span class="evidence-label">参考解析所引文字</span><blockquote class="evidence" lang="en">${esc(q.referenceQuote)}</blockquote>`:'';
+    const evidence=g.type!=='ending'&&q.ref?`${evidenceLabel?`<span class="evidence-label">${esc(evidenceLabel)}</span>`:''}<blockquote class="evidence" lang="en">${esc(addr(q.ref,n))}</blockquote>`:'';
+    const glossLabel = g.type === 'fill' ? '<span class="answer-label">答案中文</span> ' : '';
+    const solution = q.solution ? `<p class="answer-zh">${glossLabel}${esc(q.solution)}</p>` : '';
+    answer=`<div class="q-answer"><span class="answer-label">${initial}</span><strong>${esc(value)}</strong></div>${solution}${q.why?`<p class="reason">${esc(q.why)}</p>`:''}${referenceQuote}${evidence}`;
+  }
+  const dataRefs = refs.length ? ` data-refs="${esc(refs.join(','))}"` : '';
+  return `<details id="${esc(qid)}" class="q-card" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary><div class="q-detail">${answer}</div></details>`;
+}
+
+function questionsOnly(a, n) {
+  if (a.sourceKind === 'background' && !n.groups.length) {
+    return `<section class="study-card overview"><h2>背景阅读资料</h2><p>这份背景材料未附题目。可在左侧文章中查看逐句翻译和段落大意。</p></section>`;
+  }
+  if (!n.groups.length) return `<section class="study-card overview"><h2>纯阅读篇目</h2><p>这篇文章没有附带题目。可以用左侧文章对照和语言考点复习。</p></section>`;
+  const groups = n.groups.map((g, i) => ({...g, anchor: n.groups.slice(0, i).some(v => v.type === g.type) ? 'g-' + g.type + '-' + i : 'g-' + g.type}));
+  const title = g => g.label || groupNames[g.subtype] || groupNames[g.type] || '题目';
+  const nav = groups.map(g => `<button data-scroll="${g.anchor}" class="q-shortcut ${['heading','contain'].includes(g.type)?'focus-type':''}">${esc(shortNames[g.subtype] || shortNames[g.type] || '题目')} <small>Q${esc(g.range)}</small></button>`).join('');
+  const note = n.questionNote || (n.inferredAnswers ? '本篇答案依据题干与原文推定。' : '');
+  const head = `<div class="q-head"><div class="mini-heading"><h2>${n.questionNote ? '参考题速记' : '题型速记'}</h2><button class="toolbtn" id="q-all">${icon('cards')}<span>展开全部答案</span></button></div><div class="q-jumps">${nav}</div>${note ? `<p class="group-hint">${esc(note)}</p>` : ''}</div>`;
+  const panels = groups.map(g => {
+    const bankLabel = g.wordbankLabel || (g.type === 'match' ? '查看匹配选项' : '查看备选词');
+    const bank = g.wordbank?.length ? `<details class="head-library"><summary>${icon('list')} ${esc(bankLabel)} <span class="chev">${icon('chevron')}</span></summary><div class="wordbank">${g.wordbank.map(([k,en,zh])=>`<span><b>${esc(k)}</b> ${esc(en)}${zh?' · '+esc(zh):''}</span>`).join('')}</div></details>` : '';
+    const bankId = g.anchor === 'g-heading' ? 'heading-options' : 'heading-options-' + g.anchor;
+    const opts = g.type === 'heading' && g.options?.length ? `<div id="${esc(bankId)}">${headingBank(g.options, a, n, bankId)}</div>` : '';
+    const instruction = g.instructionsZh || g.hint || (g.instructions && /[\u4e00-\u9fff]/u.test(g.instructions) ? g.instructions : '') || groupHints[g.subtype] || groupHints[g.type] || '';
+    const flow = g.type === 'heading' ? headingFlow(a.id, g, n) : '';
+    const directions = n.guideSource && g.instructions ? `<p class="group-hint" lang="en">${esc(g.instructions)}</p>` : '';
+    return `<section id="${esc(g.anchor)}" class="q-section"><h3>${esc(title(g))}<span class="range">Q${esc(g.range)}</span></h3>${directions}<p class="group-hint">${esc(instruction)}</p>${questionDiagram(g.figure)}${summaryContext(g)}${opts}${bank}${g.items.map(q => questionCard(a, n, g, q)).join('')}${flow}</section>`;
+  }).join('');
+  return head + panels;
+}
+
+function vocabularyCard(articleId, words) {
+  if (!words?.length) return '';
+  const entries = words.map(([term, part, meaning, ref], index) => {
+    const id = 'vocab-' + (index + 1);
+    return `<li id="${id}"><div class="vocab-term"><strong lang="en">${esc(term)}</strong><span lang="en">${esc(part)}</span></div><p>${esc(meaning)}</p>${loc(articleId, ref, id, 'language')}</li>`;
+  }).join('');
+  return `<section class="study-card vocabulary" id="vocabulary" aria-labelledby="vocabulary-title"><h2 id="vocabulary-title">本篇核心词汇 <small>${words.length} 个</small></h2><ul>${entries}</ul></section>`;
+}
+
+function languageView(a, n) {
+  const vocabulary = vocabularyCard(a.id, n.vocabulary);
+  const pairHint = n.guideSource ? '按题号对照题干与段意中的表达。' : n.questionNote ? '按题号对照参考题表达与背景文措辞。' : n.groups.length ? '按题号对照题干与原文，按段落复习词义。' : '对照原文表达和释义。';
+  const pairs = `<section class="study-card" id="pairs"><h2>同义替换</h2><p class="section-hint">${pairHint}</p>${n.pairs.map(([qs,from,to,zh,ref,kind])=>`<div class="pair"><small>${esc(qs)}${kind?' · '+esc(kind):''}</small><div class="pair-main"><span lang="en">${esc(from)}</span><span class="swap">${kind==='原文释义'?'意为':'对应'}</span><mark lang="en">${esc(to)}</mark></div><p>${esc(zh)}</p>${loc(a.id,ref,'pairs','language')}</div>`).join('')}</section>`;
+  const points = `<section class="study-card" id="points"><h2>高频考点解析</h2>${n.points.map(([title,num,body,ref])=>`<div class="point"><small>${esc(num)}</small><h3>${esc(title)}</h3><p>${esc(body)}</p>${loc(a.id,ref,'points','language')}</div>`).join('')}</section>`;
+  const clauses = `<section class="study-card" id="clauses"><h2>从句拆解</h2>${n.clauses.map(([ref,title,main,scope,step])=>{const [p,s]=ref.split('.');const zh=n.paragraphs.find(x=>x.id===p).sentences[Number(s)-1][1];return `<div class="clause"><h3>${esc(title)}</h3><blockquote lang="en">${esc(addr(ref,n))}</blockquote><p><span class="term">主干　</span><span lang="en">${esc(main)}</span></p><p><span class="term">从句　</span>${esc(scope)}</p><p><span class="term">顺读　</span>${esc(step)}</p><details class="source-block"><summary>整句译文 ${icon('chevron')}</summary><p>${esc(zh)}</p></details>${loc(a.id,ref,'clauses','language')}</div>`}).join('')}</section>`;
+  const sections = [...(vocabulary ? [['vocabulary','核心词汇']] : []), ['pairs','同义替换'], ['points','高频考点'], ['clauses','从句拆解']];
+  const jumps = `<nav class="language-jumps" aria-label="语言考点导航">${sections.map(([id, title]) => jumpLink(id, title)).join('')}</nav>`;
+  return { main: jumps + vocabulary + pairs + points + clauses, side: '' };
+}
+
+function studyPage(article, n, tab, params, marked) {
+  const version = article.variants?.find(([id]) => id === params.get('v'));
+  const chosen = version?.[0] || article.id;
+  const a = version?.[2] ? {...article, ...version[2]} : article;
+  const readingLabel = a.sourceKind === 'background' ? '背景资料（非原题）' : '纯阅读';
+  const sourceLabel = n.questionNote ? a.sourceLabel : !n.groups.length ? readingLabel : '';
+  const studyGroups = a.studyGroupCount ? `<span class="meta-inline">${esc(a.studyGroupCount)} 个速记主题</span>` : '';
+  const meta = `<div class="meta">${partStamp(a.part)}${n.paragraphs.length ? `<span class="meta-inline">${n.paragraphs.length} 段</span>` : ''}${studyGroups}${sourceLabel ? `<span class="meta-inline">${esc(sourceLabel)}</span>` : ''}</div>`;
+  const variants = a.variants ? `<div class="variants"><span>${esc(a.versionLabel || '题型版本')}</span>${a.variants.map(([id, name]) => `<a class="${chosen === id ? 'active' : ''}"${chosen === id ? ' aria-current="true"' : ''} href="${esc(url(a.id, tab, {v: id === a.id ? null : id}))}">${esc(name)}</a>`).join('')}</div>` : '';
+  const titles = n.questionNote ? {...zhTitles, article: '文章+题目', questions: '文章+题目'} : zhTitles;
+  const tabs = `<nav class="study-tabs" aria-label="速记分区">${Object.entries(titles).filter(([key]) => key !== 'questions').map(([key, label]) => `<a href="${esc(url(a.id, key))}" class="${(tab === key || (key === 'article' && tab === 'questions')) ? 'active' : ''}" ${(tab === key || (key === 'article' && tab === 'questions')) ? 'aria-current="page"' : ''}>${icon({article: 'book', language: 'pen'}[key])}${label}</a>`).join('')}</nav>`;
+
+  let content;
+  if (tab === 'language') {
+    const view = languageView(a, n);
+    content = `<div class="study-grid wide-reader"><div class="reader-col">${view.main}</div></div>`;
+  } else {
+    // Combined article + questions view
+    const left = renderPassageOnly(a, n, params);
+    const right = `<div class="questions-col">${questionsOnly(a, n)}</div>`;
+    content = `<div class="study-grid split-view">${left}${right}</div>`;
+  }
+
+  const subtitle = n.subtitle ? `<p class="passage-subtitle" id="subtitle"><i lang="en">${esc(n.subtitle[0])}</i>　${esc(n.subtitle[1])}</p>` : '';
+  const source = n.guideSource ? `<p class="source-note">本页按原题段落整理双语提要。 <a class="text-link" href="${esc(n.guideSource.url)}" target="_blank" rel="noopener">查看配套题文（${esc(n.guideSource.name)}）</a></p>` : '';
+  return `<div class="shell article-shell"><a href="#/index" class="back-link" data-back-index>${icon('list')} 返回篇目索引</a><header class="article-heading"><div>${meta}<h1 lang="en"><span class="${a.highlight ? 'highlight-title' : ''}">${esc(a.en)}</span></h1><p class="cn">${esc(a.zh)}</p>${subtitle}${source}</div><button class="btn article-mark" data-book="${esc(a.id)}" aria-pressed="${marked}" aria-label="${marked ? '移除书签' : '加入书签'}">${icon('bookmark')}${marked ? '已加书签' : '加入书签'}</button></header>${variants}${tabs}${content}</div>`;
+}
+
+function scrollElement(id, moveFocus = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior: 'instant', block: 'start'});
+  if (moveFocus) {
+    const t = el.matches('details') ? el.querySelector('summary') : el;
+    if (t) {
+      if (!t.hasAttribute('tabindex')) t.tabIndex = -1;
+      t.focus({preventScroll: true});
+    }
+  }
+}
+
+function updateBulkLabel() {
+  const button = document.querySelector('#q-all span');
+  if (!button) return;
+  const all = [...document.querySelectorAll('.q-card')];
+  button.textContent = all.length && all.every(q => q.open) ? '遮住全部答案' : '展开全部答案';
+}
+
+function highlightAndScrollToRefs(refs) {
+  // Clear previous highlights
+  document.querySelectorAll('.sentence.location-highlight').forEach(el => el.classList.remove('location-highlight'));
+  if (!refs || !refs.length) return;
+  const firstId = 's-' + refs[0];
+  const firstEl = document.getElementById(firstId);
+  refs.forEach(ref => {
+    const el = document.getElementById('s-' + ref);
+    if (el) el.classList.add('location-highlight');
+  });
+  if (firstEl) {
+    firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function afterStudy(params, tab) {
+  document.querySelectorAll('.q-card').forEach(el => el.addEventListener('toggle', () => {
+    questionOpen.set(el.dataset.qkey, el.open);
+    updateBulkLabel();
+    if (el.open && el.dataset.refs) {
+      const refs = el.dataset.refs.split(',').filter(Boolean);
+      highlightAndScrollToRefs(refs);
+    }
+  }));
+  updateBulkLabel();
+  const target = params.get('at');
+  if (!target) return;
+  requestAnimationFrame(() => {
+    if (document.getElementById('s-' + target)) scrollElement('s-' + target, true);
+    else if (target.startsWith('heading-options')) {
+      const el = document.getElementById(target)?.querySelector('details');
+      if (el) el.open = true;
+      scrollElement(target, true);
+    } else {
+      const el = document.getElementById(target);
+      if (el?.matches('.q-card')) el.open = true;
+      scrollElement(target, true);
+    }
+  });
+}
+
+function toggleParagraphHeadings(control) {
+  const passage = control.closest('[data-heading-note]');
+  const buttons = [...passage.querySelectorAll('[data-heading-toggle]')];
+  const all = passage.querySelector('#heading-all');
+  const key = passage.dataset.headingNote;
+  const selection = openHeadings.get(key) || new Set();
+  const show = control.getAttribute('aria-expanded') !== 'true';
+  const nextAction = show ? '隐藏' : '显示';
+  for (const button of control === all ? buttons : [control]) {
+    const id = button.dataset.headingToggle;
+    if (show) selection.add(id); else selection.delete(id);
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !show;
+    button.setAttribute('aria-expanded', String(show));
+    button.setAttribute('aria-label', nextAction + labelRef(id) + '的匹配标题');
+    button.textContent = nextAction + '标题';
+  }
+  openHeadings.set(key, selection);
+  const allVisible = buttons.every(button => selection.has(button.dataset.headingToggle));
+  if (all) {
+    all.setAttribute('aria-expanded', String(allVisible));
+    all.textContent = (allVisible ? '隐藏' : '显示') + '全部段落标题';
+  }
+}
+
+function studyAction(el) {
+  const headingControl = el.closest('#heading-all, [data-heading-toggle]');
+  if (headingControl) {
+    toggleParagraphHeadings(headingControl);
+    return;
+  }
+  const transToggle = el.closest('[data-translation-toggle]');
+  if (transToggle) {
+    showTranslation = !showTranslation;
+    safeSet('ruby.ielts.show-translation.v1', showTranslation);
+    const body = document.getElementById('passage-body');
+    if (body) body.classList.toggle('hide-translations', !showTranslation);
+    transToggle.setAttribute('aria-pressed', String(showTranslation));
+    transToggle.textContent = showTranslation ? '隐藏译文' : '显示译文';
+    return;
+  }
+  const mode = el.closest('[data-mode]')?.dataset.mode;
+  if (mode) return; // old modes removed
+  const tr = el.closest('[data-trans]');
+  if (tr) {
+    const sentence = tr.closest('.sentence');
+    const revealed = sentence.classList.toggle('revealed');
+    tr.setAttribute('aria-expanded', String(revealed));
+    tr.textContent = revealed ? '隐藏这句译文' : '看这句译文';
+    return;
+  }
+  const scroll = el.closest('[data-scroll]')?.dataset.scroll;
+  if (scroll) {
+    scrollElement(scroll, true);
+    return;
+  }
+  if (el.closest('#q-all')) {
+    const all = [...document.querySelectorAll('.q-card')];
+    const open = !all.every(q => q.open);
+    all.forEach(q => { q.open = open; });
+    updateBulkLabel();
+    return;
+  }
+}
+
+export {studyPage, afterStudy, studyAction, groupNames};
