@@ -139,7 +139,8 @@ function catalogRow(a){
   const mobileMeta = studyGroups ? [types, meta, studyGroups].join(' · ') : types;
   const sizeDetail = studyGroups ? `<small class="row-study-groups">${esc(studyGroups)}</small>` : '';
   const sourceLabel = a.sourceLabel ? ' · ' + esc(a.sourceLabel) : '';
-  return `<div class="catalog-row table-cols ${a.highlight?'listed':''}" role="listitem"><a class="row-link" href="${esc(url(a.id))}">${partStamp(a.part)}<span class="row-copy"><span class="row-en" lang="en"><span class="title-text">${esc(a.en)}</span></span><span class="row-zh">${esc(a.zh)}${sourceLabel}${a.variants?' · '+a.variants.length+' 个版本':''}</span><span class="row-mobile-meta">${esc(mobileMeta)}</span></span></a><div class="desktop-cell row-types">${esc(types)}</div><div class="desktop-cell row-size">${esc(meta)}${sizeDetail}</div>${star(a)}</div>`;
+  const freqBadge = a.frequency ? `<span class="freq-badge ${a.frequency === '高频' ? 'high' : 'mid'}">${a.frequency}</span>` : '';
+  return `<div class="catalog-row table-cols ${a.highlight?'listed':''}" role="listitem"><a class="row-link" href="${esc(url(a.id))}">${partStamp(a.part)}${freqBadge}<span class="row-copy"><span class="row-en" lang="en"><span class="title-text">${esc(a.en)}</span></span><span class="row-zh">${esc(a.zh)}${sourceLabel}${a.variants?' · '+a.variants.length+' 个版本':''}</span><span class="row-mobile-meta">${esc(mobileMeta)}</span></span></a><div class="desktop-cell row-types">${esc(types)}</div><div class="desktop-cell row-size">${esc(meta)}${sizeDetail}</div>${star(a)}</div>`;
 }
 function lower(s){return String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\s’‘'"?.:·()\-_–—]/g,'')}
 function matched(){

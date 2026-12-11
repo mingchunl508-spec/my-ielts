@@ -299,3 +299,53 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 .sentence.location-highlight .en-line {
   font-weight: 500;
 }
+
+/* Sentence-by-sentence bilingual style matching the reference image */
+.sentence {
+  margin-bottom: 1.1em;
+  padding: 8px 10px;
+  border-left: none;
+}
+.en-line {
+  display: block;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: #222;
+}
+.zh-line {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #1a73e8; /* blue like the reference */
+}
+.hide-translations .zh-line,
+.zh-line.hidden-zh-line {
+  display: none;
+}
+.passage-section {
+  margin-bottom: 1.4em;
+}
+.paragraph-bar {
+  margin-bottom: 6px;
+}
+
+/* Frequency badges */
+.freq-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 650;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.freq-badge.high {
+  background: #fde8e8;
+  color: #c0392b;
+}
+.freq-badge.mid {
+  background: #fff3e0;
+  color: #e67e22;
+}
