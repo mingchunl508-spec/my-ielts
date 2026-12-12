@@ -152,7 +152,12 @@ function matched(){
     (f.type === 'all' || a.types?.includes(f.type)) &&
     (f.topic === 'all' || f.topic === a.topic) &&
     (!term || lower(a.en+' '+a.zh+' '+(a.aliases||[]).join(' ')).includes(term))
-  ).sort((a,b)=>a.part.localeCompare(b.part)||a.en.localeCompare(b.en,'en'));
+  ).sort((a,b)=>{
+    const fa = a.frequency === '高频' ? 0 : a.frequency === '中频' ? 1 : 2;
+    const fb = b.frequency === '高频' ? 0 : b.frequency === '中频' ? 1 : 2;
+    if (fa !== fb) return fa - fb;
+    return a.part.localeCompare(b.part) || a.en.localeCompare(b.en,'en');
+  });
 }
 function drawList(speak=false){
   const f=activeFilter;if(!f)return;
@@ -160,7 +165,23 @@ function drawList(speak=false){
   f.page=Math.max(0,Math.min(f.page,Math.ceil(total/PAGE_SIZE)-1));
   const from=f.page*PAGE_SIZE,to=Math.min(total,from+PAGE_SIZE);
   const table=total?`<div class="index-table"><div class="list-head table-cols" aria-hidden="true"><span>篇章 / 文章</span><span>题型</span><span>篇幅</span><span></span></div><div role="list" aria-label="篇目列表">${items.slice(from,to).map(catalogRow).join('')}</div></div>`:`<div class="empty"><h3>${bookmarks&&!marks.size?'书签本还是空的':'没有符合条件的篇目'}</h3><p>${bookmarks&&!marks.size?'点篇目右侧的书签图标，即可在这里继续复习。':'可以调整搜索词、篇章或材料范围。'}</p>${bookmarks&&!marks.size?`<a href="#/index" class="btn">浏览篇目索引</a>`:`<button class="btn" data-reset>重置筛选</button>`}</div>`;
-  const pager=total?`<div class="pager"><span>显示 ${from+1}–${to} / 共 ${total} 篇</span><div><button data-page="-1" class="btn" ${f.page===0?'disabled':''}>上一页</button><span>${f.page+1} / ${Math.ceil(total/PAGE_SIZE)}</span><button data-page="1" class="btn" ${to>=total?'disabled':''}>下一页</button></div></div>`:'';
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+  let pageBtns = '';
+  if (totalPages <= 12) {
+    for (let i = 0; i < totalPages; i++) {
+      pageBtns += `<button data-page="${i - f.page}" class="btn page-num ${i === f.page ? 'active' : ''}">${i + 1}</button>`;
+    }
+  } else {
+    // show window around current
+    const start = Math.max(0, f.page - 3);
+    const end = Math.min(totalPages - 1, f.page + 3);
+    if (start > 0) pageBtns += `<button data-page="${0 - f.page}" class="btn page-num">1</button><span class="ellipsis">…</span>`;
+    for (let i = start; i <= end; i++) {
+      pageBtns += `<button data-page="${i - f.page}" class="btn page-num ${i === f.page ? 'active' : ''}">${i + 1}</button>`;
+    }
+    if (end < totalPages - 1) pageBtns += `<span class="ellipsis">…</span><button data-page="${totalPages - 1 - f.page}" class="btn page-num">${totalPages}</button>`;
+  }
+  const pager=total?`<div class="pager"><span>显示 ${from+1}–${to} / 共 ${total} 篇</span><div class="page-nav"><button data-page="-1" class="btn" ${f.page===0?'disabled':''}>上一页</button>${pageBtns}<button data-page="1" class="btn" ${to>=total?'disabled':''}>下一页</button></div></div>`:'';
   document.querySelector('#result-list').innerHTML=table+pager;
   if(speak)announce(`找到 ${total} 个篇目`);
 }

@@ -181,7 +181,8 @@ function questionCard(a,n,g,q){
     answer=`<div class="q-answer"><span class="answer-label">${initial}</span><strong>${esc(value)}</strong></div>${solution}${q.why?`<p class="reason">${esc(q.why)}</p>`:''}${referenceQuote}${evidence}`;
   }
   const dataRefs = refs.length ? ` data-refs="${esc(refs.join(','))}"` : '';
-  return `<details id="${esc(qid)}" class="q-card" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary><div class="q-detail">${answer}</div></details>`;
+  const noteBox = (g.type === 'tf' || g.type === 'yn') ? `<div class="tf-note-wrap"><textarea class="tf-note" data-note-key="${esc(key)}" rows="2" placeholder="写笔记…"></textarea></div>` : '';
+  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span>${noteBox}<span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary><div class="q-detail">${answer}</div></details>`;
 }
 
 function questionsOnly(a, n) {
@@ -247,7 +248,19 @@ function studyPage(article, n, tab, params, marked) {
     // Combined article + questions view
     const related = a.relatedReading;
     const relatedLink = related ? `<a class="text-link" href="${esc(url(related.id))}">同主题阅读 · ${esc(related.title)}</a>` : '';
-    const overview = n.summary ? `<section class="study-card overview" id="abstract"><h2>文章大意</h2><p>${esc(n.summary)}</p>${relatedLink}</section>` : '';
+    const overview = n.summary || true ? `<section class="study-card overview" id="abstract" data-article-id="${esc(a.id)}">
+      <div class="switch-line">
+        <h2>文章大意</h2>
+        <button type="button" class="toolbtn" id="edit-summary">编辑</button>
+      </div>
+      <div id="summary-display">${esc(n.summary || '')}</div>
+      <textarea id="summary-editor" class="summary-editor" style="display:none" rows="6">${esc(n.summary || '')}</textarea>
+      <div class="summary-actions" style="display:none; margin-top:8px;">
+        <button type="button" class="btn" id="save-summary">保存</button>
+        <button type="button" class="btn" id="cancel-summary" style="margin-left:8px">取消</button>
+      </div>
+      ${relatedLink}
+    </section>` : '';
     const grouped = Boolean(a.studyGroupCount);
     const outline = (n.logic || []).map((step, index) => renderLogicStep(step, index, grouped)).join('');
     const flow = n.logic && n.logic.length ? `<section class="study-card" id="logic"><h2>行文逻辑</h2><div class="logic-links${grouped ? ' study-outline' : ''}">${outline}</div></section>` : '';
@@ -320,6 +333,99 @@ function afterStudy(params, tab) {
       scrollElement(target, true);
     }
   });
+
+
+
+  // Sentence highlighting (select text + right-click to toggle)
+  const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
+  const hlKey = 'highlights-' + artId;
+  let highlighted = new Set(JSON.parse(localStorage.getItem(hlKey) || '[]'));
+
+  function applyHighlights() {
+    document.querySelectorAll('.sentence').forEach(el => {
+      const ref = el.id.replace(/^s-/, '');
+      el.classList.toggle('user-highlight', highlighted.has(ref));
+    });
+  }
+  applyHighlights();
+
+  const passage = document.getElementById('passage-body');
+  if (passage) {
+    passage.addEventListener('contextmenu', (e) => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+      e.preventDefault();
+
+      // Find sentences that intersect the selection
+      const range = sel.getRangeAt(0);
+      const targets = new Set();
+      document.querySelectorAll('.sentence').forEach(el => {
+        if (range.intersectsNode(el)) {
+          const ref = el.id.replace(/^s-/, '');
+          if (ref) targets.add(ref);
+        }
+      });
+      if (!targets.size) return;
+
+      // Toggle: if all are highlighted, remove; otherwise add
+      const allOn = [...targets].every(r => highlighted.has(r));
+      targets.forEach(r => {
+        if (allOn) highlighted.delete(r);
+        else highlighted.add(r);
+      });
+      localStorage.setItem(hlKey, JSON.stringify([...highlighted]));
+      applyHighlights();
+      sel.removeAllRanges();
+    });
+  }
+
+  // TF note boxes
+  document.querySelectorAll('.tf-note').forEach(ta => {
+    const key = ta.dataset.noteKey;
+    if (!key) return;
+    const saved = localStorage.getItem('tfnote-' + key);
+    if (saved != null) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem('tfnote-' + key, ta.value);
+    });
+  });
+
+  // Editable summary
+  const editBtn = document.getElementById('edit-summary');
+  const display = document.getElementById('summary-display');
+  const editor = document.getElementById('summary-editor');
+  const actions = document.querySelector('.summary-actions');
+  const saveBtn = document.getElementById('save-summary');
+  const cancelBtn = document.getElementById('cancel-summary');
+  if (editBtn && display && editor) {
+    const artId = document.getElementById('abstract')?.dataset.articleId || '';
+    const key = 'summary-' + artId;
+    const saved = localStorage.getItem(key);
+    if (saved != null) display.textContent = saved;
+    editor.value = display.textContent;
+
+    editBtn.addEventListener('click', () => {
+      display.style.display = 'none';
+      editor.style.display = 'block';
+      if (actions) actions.style.display = 'block';
+      editor.focus();
+    });
+    if (saveBtn) saveBtn.addEventListener('click', () => {
+      const val = editor.value.trim();
+      localStorage.setItem(key, val);
+      display.textContent = val;
+      display.style.display = 'block';
+      editor.style.display = 'none';
+      if (actions) actions.style.display = 'none';
+    });
+    if (cancelBtn) cancelBtn.addEventListener('click', () => {
+      editor.value = display.textContent;
+      display.style.display = 'block';
+      editor.style.display = 'none';
+      if (actions) actions.style.display = 'none';
+    });
+  }
+
 }
 
 function toggleParagraphHeadings(control) {

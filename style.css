@@ -349,3 +349,87 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
   background: #fff3e0;
   color: #e67e22;
 }
+
+/* Editable summary */
+.summary-editor {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  padding: 10px 12px;
+  border: 1px solid #c5d0b8;
+  border-radius: 6px;
+  resize: vertical;
+  background: #fbfcf7;
+}
+.summary-actions .btn {
+  font-size: 0.85rem;
+  padding: 6px 14px;
+}
+
+/* TF note box */
+.q-card.has-note summary {
+  grid-template-columns: 48px minmax(0,1fr) 180px auto;
+  align-items: start;
+}
+.tf-note-wrap {
+  padding: 4px 0 0 8px;
+}
+.tf-note {
+  width: 100%;
+  min-height: 52px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding: 6px 8px;
+  border: 1px solid #d4decc;
+  border-radius: 5px;
+  background: #fbfcf7;
+  resize: vertical;
+}
+.tf-note:focus {
+  outline: none;
+  border-color: #8aaa6e;
+  background: #fff;
+}
+@media (max-width: 980px) {
+  .q-card.has-note summary {
+    grid-template-columns: 42px minmax(0,1fr) auto;
+  }
+  .tf-note-wrap {
+    grid-column: 1 / -1;
+    padding: 6px 0 0 0;
+  }
+}
+
+/* User sentence highlight */
+.sentence.user-highlight {
+  background: #fff3b0 !important;
+  border-left: 3px solid #f1c40f !important;
+  border-radius: 4px;
+}
+.sentence.user-highlight .en-line {
+  background: transparent;
+}
+
+/* Page number buttons */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.page-num {
+  min-width: 36px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+.page-num.active {
+  background: #3d5c3a;
+  color: #fff;
+  border-color: #3d5c3a;
+}
+.ellipsis {
+  padding: 0 4px;
+  color: #888;
+}
