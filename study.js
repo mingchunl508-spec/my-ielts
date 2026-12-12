@@ -362,25 +362,29 @@ function afterStudy(params, tab) {
     document.querySelectorAll('.word-popup').forEach(p => p.remove());
     const popup = document.createElement('div');
     popup.className = 'word-popup';
+    const youdaoUrl = 'https://dict.youdao.com/result?word=' + encodeURIComponent(word) + '&lang=en';
     popup.innerHTML = `
       <div class="wp-word">${esc(word)}</div>
       <div class="wp-meaning" id="wp-meaning">加载中…</div>
-      <button type="button" class="btn" id="wp-add">加入单词本</button>
-      <button type="button" class="btn" id="wp-close" style="margin-left:8px">关闭</button>
+      <a class="wp-youdao" href="${youdaoUrl}" target="_blank" rel="noopener">在有道词典查看 →</a>
+      <div style="margin-top:10px">
+        <button type="button" class="btn" id="wp-add">加入单词本</button>
+        <button type="button" class="btn" id="wp-close" style="margin-left:8px">关闭</button>
+      </div>
     `;
-    popup.style.left = Math.min(x, window.innerWidth - 280) + 'px';
+    popup.style.left = Math.min(x, window.innerWidth - 300) + 'px';
     popup.style.top = (y + 12) + 'px';
     document.body.appendChild(popup);
 
-    // Try to get Chinese (simple fallback)
+    const meaningDisplay = popup.querySelector('#wp-meaning');
+    let meaning = '';
     fetchChinese(word).then(zh => {
-      const m = document.getElementById('wp-meaning');
-      if (m) m.textContent = zh || '（暂无中文，可手动补充）';
+      meaning = zh;
+      meaningDisplay.textContent = meaning || '（可在有道词典查看完整释义）';
     });
 
     document.getElementById('wp-add').onclick = () => {
-      const zh = document.getElementById('wp-meaning')?.textContent || '';
-      addToWordBook(word, zh, sentence);
+      addToWordBook(word, meaning, sentence);
       popup.remove();
     };
     document.getElementById('wp-close').onclick = () => popup.remove();
@@ -389,10 +393,12 @@ function afterStudy(params, tab) {
 
   async function fetchChinese(word) {
     try {
-      const r = await fetch('https://dict.youdao.com/jsonapi?q=' + encodeURIComponent(word) + '&le=en');
+      // Youdao open API-like endpoint (may be limited by CORS)
+      const r = await fetch('https://dict.youdao.com/suggest?num=1&doctype=json&q=' + encodeURIComponent(word));
       if (!r.ok) return '';
       const d = await r.json();
-      return d.ec?.word?.[0]?.trs?.[0]?.tr?.[0]?.l?.i?.[0] || '';
+      const entry = d.data?.entries?.[0];
+      return typeof entry?.explain === 'string' ? entry.explain : '';
     } catch {
       return '';
     }

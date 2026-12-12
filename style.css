@@ -524,3 +524,14 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
   padding: 0 2px;
   border-radius: 2px;
 }
+
+.wp-youdao {
+  display: inline-block;
+  font-size: 0.82rem;
+  color: #1a73e8;
+  text-decoration: none;
+  margin-top: 4px;
+}
+.wp-youdao:hover {
+  text-decoration: underline;
+}
