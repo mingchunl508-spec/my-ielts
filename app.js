@@ -124,7 +124,8 @@ function listChrome(bookmarks){
   const topicOptions = topics.map(topic => `<option value="${esc(topic)}"${selected(f.topic,topic)}>${esc(topic)}</option>`).join('');
   const buttons=[['all','全部'],['P1','P1'],['P2','P2'],['P3','P3']].map(([id,label])=>`<button class="${f.part===id?'active':''}" data-part="${id}" aria-pressed="${f.part===id}">${label}</button>`).join('');
   const subtitle=bookmarks?'书签保存在当前浏览器。':`<a class="new-passage" href="${esc(url('internal-promotion-or-external-hiring','questions'))}">新整理 · 企业高管该内部提拔还是外聘？（P2）</a>`;
-  return `<section class="index-section" aria-labelledby="index-title"><div class="section-line"><div><h2 id="index-title">${bookmarks?'已加书签的篇目':'篇目索引'}</h2><p class="section-info">${subtitle}</p></div><label class="search">${icon('search')}<input aria-label="搜索英文篇名或中文名" id="search" type="search" placeholder="搜索英文篇名或中文名" value="${esc(f.q)}"></label></div><div class="controls"><div class="part-switch" role="group" aria-label="按篇章分类">${buttons}</div><div class="selects">
+  const wbLink = `<a href="#/wordbook" class="btn" style="margin-left:12px">我的单词本</a>`;
+  return `<section class="index-section" aria-labelledby="index-title"><div class="section-line"><div><h2 id="index-title">${bookmarks?'已加书签的篇目':'篇目索引'}</h2><p class="section-info">${subtitle}${wbLink}</p></div><label class="search">${icon('search')}<input aria-label="搜索英文篇名或中文名" id="search" type="search" placeholder="搜索英文篇名或中文名" value="${esc(f.q)}"></label></div><div class="controls"><div class="part-switch" role="group" aria-label="按篇章分类">${buttons}</div><div class="selects">
     <label class="select-wrap"><select id="scope" aria-label="篇目范围"><option value="all"${selected(f.scope,'all')}>全部篇目</option><option value="highlight"${selected(f.scope,'highlight')}>只看高亮</option></select>${icon('chevron')}</label>
     <label class="select-wrap"><select id="type" aria-label="筛选题型">${categories.map(([v,t])=>`<option value="${v}"${selected(f.type,v)}>${t}</option>`).join('')}</select>${icon('chevron')}</label>
     <label class="select-wrap"><select id="topic" aria-label="筛选主题"><option value="all"${selected(f.topic,'all')}>全部主题</option>${topicOptions}</select>${icon('chevron')}</label>
@@ -185,6 +186,49 @@ function drawList(speak=false){
   document.querySelector('#result-list').innerHTML=table+pager;
   if(speak)announce(`找到 ${total} 个篇目`);
 }
+
+function wordBookPage() {
+  pageNow = 'wordbook';
+  activeFilter = null;
+  currentRead = null;
+  navStyle('');
+  document.title = '我的单词本 · Ruby 雅思阅读速记';
+  const key = 'ruby.ielts.wordbook.v1';
+  const storedWords = safeGet(key, []);
+  const list = Array.isArray(storedWords) ? storedWords : [];
+  const byDate = Object.create(null);
+  list.forEach(item => {
+    (byDate[item.date] = byDate[item.date] || []).push(item);
+  });
+  const dates = Object.keys(byDate).sort().reverse();
+  let html = `<div class="shell home"><section class="book-hero"><h1>我的单词本</h1><p>已收藏 ${list.length} 个单词</p></section>`;
+  if (!list.length) {
+    html += `<div class="empty"><h3>单词本还是空的</h3><p>在文章里点击单词即可加入。</p></div>`;
+  } else {
+    dates.forEach(date => {
+      html += `<section class="wordbook-date"><h2>${esc(date)} · ${byDate[date].length} 个</h2>`;
+      byDate[date].forEach((item, i) => {
+        const id = 'wb-' + date + '-' + i;
+        const wordPattern = item.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const highlighted = item.sentence.split(new RegExp('\\b(' + wordPattern + ')\\b', 'gi'))
+          .map((text, index) => index % 2 ? `<mark class="wb-hl">${esc(text)}</mark>` : esc(text)).join('');
+        html += `<details class="wb-item" id="${esc(id)}"><summary><span class="wb-word">${esc(item.word)}</span><span class="wb-zh">${esc(item.meaning || '')}</span></summary><div class="wb-detail"><div class="wb-sentence">${highlighted}</div><button class="btn" data-remove-wb="${esc(item.word + '|' + item.ts)}">移除</button></div></details>`;
+      });
+      html += `</section>`;
+    });
+  }
+  html += `</div>`;
+  main.innerHTML = html;
+  document.querySelectorAll('[data-remove-wb]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [w, ts] = btn.dataset.removeWb.split('|');
+      const next = list.filter(x => !(x.word === w && String(x.ts) === ts));
+      localStorage.setItem(key, JSON.stringify(next));
+      wordBookPage();
+    });
+  });
+}
+
 function listPage(name,restore){
   pageNow=name;returnPage=name;activeFilter=gridFilters[name];currentRead=null;
   const bookmarks=name==='bookmarks';navStyle(name);
@@ -197,6 +241,7 @@ function listPage(name,restore){
 function parse(){
   const [path,qs='']=location.hash.replace(/^#\/?/,'').split('?');
   const parts=path.split('/');
+  if(parts[0]==='wordbook')return {page:'wordbook'};
   if(parts[0]!=='read')return {page:parts[0]==='bookmarks'?'bookmarks':'index'};
   return {page:'read',id:parts[1],tab:['article','questions','language'].includes(parts[2])?parts[2]:'article',params:new URLSearchParams(qs)}
 }
@@ -207,6 +252,11 @@ async function route(){
   const token=++fetchToken;
   if(pageNow==='index'||pageNow==='bookmarks')scrollPositions[pageNow]=window.scrollY;
   const prev=pageNow,r=parse();
+  if(r.page==='wordbook'){
+    wordBookPage();
+    window.scrollTo({top:0,behavior:'instant'});
+    return;
+  }
   if(!catalog.length){
     try{catalog=await getJson('catalog.json');byId=new Map(catalog.map(a=>[a.id,a]));}
     catch{if(token===fetchToken)noContent('篇目索引暂时未能载入');return}

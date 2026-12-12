@@ -182,7 +182,7 @@ function questionCard(a,n,g,q){
   }
   const dataRefs = refs.length ? ` data-refs="${esc(refs.join(','))}"` : '';
   const noteBox = (g.type === 'tf' || g.type === 'yn') ? `<div class="tf-note-wrap"><textarea class="tf-note" data-note-key="${esc(key)}" rows="2" placeholder="写笔记…"></textarea></div>` : '';
-  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span>${noteBox}<span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary><div class="q-detail">${answer}</div></details>`;
+  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary>${noteBox}<div class="q-detail">${answer}</div></details>`;
 }
 
 function questionsOnly(a, n) {
@@ -320,8 +320,7 @@ function afterStudy(params, tab) {
   }));
   updateBulkLabel();
   const target = params.get('at');
-  if (!target) return;
-  requestAnimationFrame(() => {
+  if (target) requestAnimationFrame(() => {
     if (document.getElementById('s-' + target)) scrollElement('s-' + target, true);
     else if (target.startsWith('heading-options')) {
       const el = document.getElementById(target)?.querySelector('details');
@@ -333,8 +332,80 @@ function afterStudy(params, tab) {
       scrollElement(target, true);
     }
   });
+  // Click word to show meaning + add to word book
+  const passageBody = document.getElementById('passage-body');
+  if (passageBody) {
+    passageBody.addEventListener('click', async (e) => {
+      const el = e.target.closest('.en-line');
+      if (!el) return;
+      const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
+      if (!range) return;
+      const word = getWordAt(range);
+      if (!word || word.length < 2) return;
+      e.stopPropagation();
+      showWordPopup(word, el.textContent.trim(), e.clientX, e.clientY);
+    });
+  }
 
+  function getWordAt(range) {
+    const node = range.startContainer;
+    if (node.nodeType !== 3) return '';
+    const text = node.textContent;
+    let start = range.startOffset;
+    let end = start;
+    while (start > 0 && /[A-Za-z'-]/.test(text[start - 1])) start--;
+    while (end < text.length && /[A-Za-z'-]/.test(text[end])) end++;
+    return text.slice(start, end).replace(/^['-]+|['-]+$/g, '');
+  }
 
+  function showWordPopup(word, sentence, x, y) {
+    document.querySelectorAll('.word-popup').forEach(p => p.remove());
+    const popup = document.createElement('div');
+    popup.className = 'word-popup';
+    popup.innerHTML = `
+      <div class="wp-word">${esc(word)}</div>
+      <div class="wp-meaning" id="wp-meaning">加载中…</div>
+      <button type="button" class="btn" id="wp-add">加入单词本</button>
+      <button type="button" class="btn" id="wp-close" style="margin-left:8px">关闭</button>
+    `;
+    popup.style.left = Math.min(x, window.innerWidth - 280) + 'px';
+    popup.style.top = (y + 12) + 'px';
+    document.body.appendChild(popup);
+
+    // Try to get Chinese (simple fallback)
+    fetchChinese(word).then(zh => {
+      const m = document.getElementById('wp-meaning');
+      if (m) m.textContent = zh || '（暂无中文，可手动补充）';
+    });
+
+    document.getElementById('wp-add').onclick = () => {
+      const zh = document.getElementById('wp-meaning')?.textContent || '';
+      addToWordBook(word, zh, sentence);
+      popup.remove();
+    };
+    document.getElementById('wp-close').onclick = () => popup.remove();
+    setTimeout(() => document.addEventListener('click', () => popup.remove(), { once: true }), 50);
+  }
+
+  async function fetchChinese(word) {
+    try {
+      const r = await fetch('https://dict.youdao.com/jsonapi?q=' + encodeURIComponent(word) + '&le=en');
+      if (!r.ok) return '';
+      const d = await r.json();
+      return d.ec?.word?.[0]?.trs?.[0]?.tr?.[0]?.l?.i?.[0] || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function addToWordBook(word, meaning, sentence) {
+    const key = 'ruby.ielts.wordbook.v1';
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    const today = new Date().toISOString().slice(0, 10);
+    list.unshift({ word, meaning, sentence, date: today, ts: Date.now() });
+    localStorage.setItem(key, JSON.stringify(list.slice(0, 500)));
+    alert('已加入单词本');
+  }
 
   // Sentence highlighting (select text + right-click to toggle)
   const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
