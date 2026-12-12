@@ -7,6 +7,9 @@ const referenceRevision=4;
 let showTranslation = safeGet('ruby.ielts.show-translation.v1', false);
 let questionOpen=new Map();
 const openHeadings = new Map();
+const localDictionary = fetch(new URL('./data/dictionary.json', import.meta.url))
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null);
 
 function addr(ref,note){if(!ref)return '';const [p,s]=ref.split('.');return note.paragraphs.find(x=>x.id===p)?.sentences[Number(s)-1]?.[0]||''}
 function loc(id,ref,returnTo,from='questions'){if(!ref)return '';return `<a class="ref-link" href="${esc(url(id,'article',{at:ref,rev:referenceRevision,back:returnTo,from}))}">${icon('pin')}${esc(labelRef(ref))}</a>`}
@@ -392,13 +395,22 @@ function afterStudy(params, tab) {
   }
 
   async function fetchChinese(word) {
+    const key = word.toLowerCase();
+    const dictionary = await localDictionary;
+    if (dictionary && Object.hasOwn(dictionary, key) && typeof dictionary[key] === 'string') {
+      return dictionary[key];
+    }
     try {
-      // Youdao open API-like endpoint (may be limited by CORS)
-      const r = await fetch('https://dict.youdao.com/suggest?num=1&doctype=json&q=' + encodeURIComponent(word));
+      const query = new URLSearchParams({ q: word, langpair: 'en|zh-CN' });
+      const r = await fetch('https://api.mymemory.translated.net/get?' + query, {
+        signal: AbortSignal.timeout(6000),
+      });
       if (!r.ok) return '';
       const d = await r.json();
-      const entry = d.data?.entries?.[0];
-      return typeof entry?.explain === 'string' ? entry.explain : '';
+      const text = d.responseData?.translatedText;
+      if (Number(d.responseStatus) !== 200 || typeof text !== 'string') return '';
+      const meaning = text.trim();
+      return meaning.toLowerCase() === key ? '' : meaning;
     } catch {
       return '';
     }
