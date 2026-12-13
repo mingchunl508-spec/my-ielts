@@ -535,3 +535,18 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 .wp-youdao:hover {
   text-decoration: underline;
 }
+
+/* Right-click highlight menu */
+.hl-menu {
+  position: fixed;
+  z-index: 1001;
+  background: #fff;
+  border: 1px solid #d4decc;
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+.hl-menu .btn {
+  font-size: 0.85rem;
+  padding: 6px 14px;
+}

@@ -422,7 +422,7 @@ function afterStudy(params, tab) {
     const today = new Date().toISOString().slice(0, 10);
     list.unshift({ word, meaning, sentence, date: today, ts: Date.now() });
     localStorage.setItem(key, JSON.stringify(list.slice(0, 500)));
-    alert('已加入单词本');
+    // silent add
   }
 
   // Sentence highlighting (select text + right-click to toggle)
@@ -445,7 +445,6 @@ function afterStudy(params, tab) {
       if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
       e.preventDefault();
 
-      // Find sentences that intersect the selection
       const range = sel.getRangeAt(0);
       const targets = new Set();
       document.querySelectorAll('.sentence').forEach(el => {
@@ -456,15 +455,27 @@ function afterStudy(params, tab) {
       });
       if (!targets.size) return;
 
-      // Toggle: if all are highlighted, remove; otherwise add
+      // Show a small menu button
+      document.querySelectorAll('.hl-menu').forEach(m => m.remove());
+      const menu = document.createElement('div');
+      menu.className = 'hl-menu';
       const allOn = [...targets].every(r => highlighted.has(r));
-      targets.forEach(r => {
-        if (allOn) highlighted.delete(r);
-        else highlighted.add(r);
-      });
-      localStorage.setItem(hlKey, JSON.stringify([...highlighted]));
-      applyHighlights();
-      sel.removeAllRanges();
+      menu.innerHTML = `<button type="button" class="btn">${allOn ? '取消高亮' : '高亮'}</button>`;
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+      document.body.appendChild(menu);
+
+      menu.querySelector('button').onclick = () => {
+        targets.forEach(r => {
+          if (allOn) highlighted.delete(r);
+          else highlighted.add(r);
+        });
+        localStorage.setItem(hlKey, JSON.stringify([...highlighted]));
+        applyHighlights();
+        menu.remove();
+        sel.removeAllRanges();
+      };
+      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
     });
   }
 
