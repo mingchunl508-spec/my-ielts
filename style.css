@@ -291,7 +291,7 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 
 /* Auto-highlight when opening a question answer */
 .sentence.location-highlight {
-  background: #c8e6c9 !important;
+  background: #fff59d !important;
   border-left: 3px solid #f9a825 !important;
   border-radius: 4px;
   transition: background 0.25s ease;

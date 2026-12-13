@@ -297,9 +297,12 @@ function updateBulkLabel() {
   button.textContent = all.length && all.every(q => q.open) ? '遮住全部答案' : '展开全部答案';
 }
 
-function highlightAndScrollToRefs(refs) {
-  // Clear previous highlights
+function clearLocationHighlights() {
   document.querySelectorAll('.sentence.location-highlight').forEach(el => el.classList.remove('location-highlight'));
+}
+
+function highlightAndScrollToRefs(refs) {
+  clearLocationHighlights();
   if (!refs || !refs.length) return;
   const firstId = 's-' + refs[0];
   const firstEl = document.getElementById(firstId);
@@ -313,12 +316,17 @@ function highlightAndScrollToRefs(refs) {
 }
 
 function afterStudy(params, tab) {
+  let highlightedQuestion;
   document.querySelectorAll('.q-card').forEach(el => el.addEventListener('toggle', () => {
     questionOpen.set(el.dataset.qkey, el.open);
     updateBulkLabel();
     if (el.open && el.dataset.refs) {
       const refs = el.dataset.refs.split(',').filter(Boolean);
       highlightAndScrollToRefs(refs);
+      highlightedQuestion = el;
+    } else if (!el.open && highlightedQuestion === el) {
+      clearLocationHighlights();
+      highlightedQuestion = undefined;
     }
   }));
   updateBulkLabel();
