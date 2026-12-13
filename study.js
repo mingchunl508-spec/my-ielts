@@ -338,23 +338,22 @@ function afterStudy(params, tab) {
   // Click word to show meaning + add to word book
   const passageBody = document.getElementById('passage-body');
   if (passageBody) {
+    setupPassageHighlights(passageBody);
     passageBody.addEventListener('click', async (e) => {
       const el = e.target.closest('.en-line');
-      if (!el) return;
+      if (!el || window.getSelection()?.isCollapsed === false) return;
       const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
-      if (!range) return;
-      const word = getWordAt(range);
+      if (!range || !el.contains(range.startContainer)) return;
+      const word = getWordAt(el, range);
       if (!word || word.length < 2) return;
       e.stopPropagation();
       showWordPopup(word, el.textContent.trim(), e.clientX, e.clientY);
     });
   }
 
-  function getWordAt(range) {
-    const node = range.startContainer;
-    if (node.nodeType !== 3) return '';
-    const text = node.textContent;
-    let start = range.startOffset;
+  function getWordAt(line, range) {
+    const text = line.textContent;
+    let start = offsetInLine(line, range.startContainer, range.startOffset);
     let end = start;
     while (start > 0 && /[A-Za-z'-]/.test(text[start - 1])) start--;
     while (end < text.length && /[A-Za-z'-]/.test(text[end])) end++;
@@ -425,60 +424,6 @@ function afterStudy(params, tab) {
     // silent add
   }
 
-  // Sentence highlighting (select text + right-click to toggle)
-  const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
-  const hlKey = 'highlights-' + artId;
-  let highlighted = new Set(JSON.parse(localStorage.getItem(hlKey) || '[]'));
-
-  function applyHighlights() {
-    document.querySelectorAll('.sentence').forEach(el => {
-      const ref = el.id.replace(/^s-/, '');
-      el.classList.toggle('user-highlight', highlighted.has(ref));
-    });
-  }
-  applyHighlights();
-
-  const passage = document.getElementById('passage-body');
-  if (passage) {
-    passage.addEventListener('contextmenu', (e) => {
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
-      e.preventDefault();
-
-      const range = sel.getRangeAt(0);
-      const targets = new Set();
-      document.querySelectorAll('.sentence').forEach(el => {
-        if (range.intersectsNode(el)) {
-          const ref = el.id.replace(/^s-/, '');
-          if (ref) targets.add(ref);
-        }
-      });
-      if (!targets.size) return;
-
-      // Show a small menu button
-      document.querySelectorAll('.hl-menu').forEach(m => m.remove());
-      const menu = document.createElement('div');
-      menu.className = 'hl-menu';
-      const allOn = [...targets].every(r => highlighted.has(r));
-      menu.innerHTML = `<button type="button" class="btn">${allOn ? '取消高亮' : '高亮'}</button>`;
-      menu.style.left = e.clientX + 'px';
-      menu.style.top = e.clientY + 'px';
-      document.body.appendChild(menu);
-
-      menu.querySelector('button').onclick = () => {
-        targets.forEach(r => {
-          if (allOn) highlighted.delete(r);
-          else highlighted.add(r);
-        });
-        localStorage.setItem(hlKey, JSON.stringify([...highlighted]));
-        applyHighlights();
-        menu.remove();
-        sel.removeAllRanges();
-      };
-      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
-    });
-  }
-
   // TF note boxes
   document.querySelectorAll('.tf-note').forEach(ta => {
     const key = ta.dataset.noteKey;
@@ -526,6 +471,108 @@ function afterStudy(params, tab) {
     });
   }
 
+}
+
+function offsetInLine(line, node, offset) {
+  const prefix = document.createRange();
+  prefix.selectNodeContents(line);
+  prefix.setEnd(node, offset);
+  return prefix.toString().length;
+}
+
+function setupPassageHighlights(passage) {
+  const articleId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2];
+  const variantId = passage.closest('[data-heading-note]').dataset.headingNote;
+  const textKey = 'highlights-text-' + variantId;
+  const sentenceKey = 'highlights-' + articleId;
+  let marks = safeGet(textKey, []);
+  const oldMarks = new Set(safeGet(sentenceKey, []));
+  const sentences = [...passage.querySelectorAll('.sentence')];
+  const lines = [...passage.querySelectorAll('.sentence > .en-line, .sentence > .zh-line')];
+  const lineId = line => line.parentElement.id + (line.matches('.en-line') ? ':en' : ':zh');
+
+  function renderHighlights() {
+    for (const sentence of sentences) {
+      sentence.classList.toggle('user-highlight', oldMarks.has(sentence.id.slice(2)));
+    }
+    const rangesByLine = new Map();
+    for (const { line, start, end } of marks.flat()) {
+      if (!rangesByLine.has(line)) rangesByLine.set(line, []);
+      rangesByLine.get(line).push([start, end]);
+    }
+    for (const line of lines) {
+      const ranges = rangesByLine.get(lineId(line));
+      if (!ranges && !line.firstElementChild) continue;
+      const text = line.textContent;
+      const fragment = document.createDocumentFragment();
+      let cursor = 0;
+      for (const [start, end] of (ranges || []).sort((a, b) => a[0] - b[0])) {
+        if (end <= cursor) continue;
+        if (start > cursor) fragment.append(text.slice(cursor, start));
+        const span = document.createElement('span');
+        span.className = 'user-hl-span';
+        span.textContent = text.slice(Math.max(start, cursor), end);
+        fragment.append(span);
+        cursor = end;
+      }
+      fragment.append(text.slice(cursor));
+      line.replaceChildren(fragment);
+    }
+  }
+
+  renderHighlights();
+  passage.addEventListener('contextmenu', e => {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed || !selection.toString().trim()) return;
+    const range = selection.getRangeAt(0);
+    if (!passage.contains(range.commonAncestorContainer)) return;
+
+    const selected = [];
+    for (const line of lines) {
+      if (!line.getClientRects().length || !range.intersectsNode(line)) continue;
+      const start = line.contains(range.startContainer) ? offsetInLine(line, range.startContainer, range.startOffset) : 0;
+      const end = line.contains(range.endContainer) ? offsetInLine(line, range.endContainer, range.endOffset) : line.textContent.length;
+      if (line.textContent.slice(start, end).trim()) selected.push({ line: lineId(line), start, end });
+    }
+    if (!selected.length) return;
+    e.preventDefault();
+
+    const existing = marks.findIndex(mark => selected.every(segment => mark.some(saved =>
+      saved.line === segment.line && saved.start <= segment.start && saved.end >= segment.end
+    )));
+    const oldRefs = sentences.filter(sentence => range.intersectsNode(sentence) && oldMarks.has(sentence.id.slice(2)));
+    document.querySelectorAll('.hl-menu').forEach(menu => menu.remove());
+    const menu = document.createElement('div');
+    menu.className = 'hl-menu';
+    menu.style.left = e.clientX + 'px';
+    menu.style.top = e.clientY + 'px';
+
+    function addAction(label, update) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = label;
+      button.onclick = () => {
+        update();
+        selection.removeAllRanges();
+        renderHighlights();
+        menu.remove();
+      };
+      menu.append(button);
+    }
+
+    addAction(existing >= 0 ? '取消高亮' : '高亮', () => {
+      if (existing >= 0) marks = marks.filter((_, index) => index !== existing);
+      else marks = [...marks, selected];
+      safeSet(textKey, marks);
+    });
+    if (oldRefs.length) addAction('取消整句高亮', () => {
+      oldRefs.forEach(sentence => oldMarks.delete(sentence.id.slice(2)));
+      safeSet(sentenceKey, [...oldMarks]);
+    });
+    document.body.appendChild(menu);
+    setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 50);
+  });
 }
 
 function toggleParagraphHeadings(control) {

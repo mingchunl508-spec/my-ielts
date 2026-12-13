@@ -291,7 +291,7 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 
 /* Auto-highlight when opening a question answer */
 .sentence.location-highlight {
-  background: #fff59d !important;
+  background: #c8e6c9 !important;
   border-left: 3px solid #f9a825 !important;
   border-radius: 4px;
   transition: background 0.25s ease;
@@ -405,7 +405,7 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 /* User sentence highlight */
 .sentence.user-highlight {
   background: #fff3b0 !important;
-  border-left: 3px solid #f1c40f !important;
+  border-left: 3px solid #66bb6a !important;
   border-radius: 4px;
 }
 .sentence.user-highlight .en-line {
@@ -549,4 +549,11 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 .hl-menu .btn {
   font-size: 0.85rem;
   padding: 6px 14px;
+}
+
+/* Inline selection highlight */
+.user-hl-span {
+  background: #c8e6c9;
+  border-radius: 2px;
+  padding: 0 1px;
 }
