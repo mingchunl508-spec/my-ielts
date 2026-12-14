@@ -185,7 +185,7 @@ function questionCard(a,n,g,q){
   }
   const dataRefs = refs.length ? ` data-refs="${esc(refs.join(','))}"` : '';
   const noteBox = (g.type === 'tf' || g.type === 'yn') ? `<div class="tf-note-wrap"><textarea class="tf-note" data-note-key="${esc(key)}" rows="2" placeholder="写笔记…"></textarea></div>` : '';
-  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary>${noteBox}<div class="q-detail">${answer}</div></details>`;
+  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qtype="${esc(g.type)}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary>${noteBox}<div class="q-detail">${answer}</div></details>`;
 }
 
 function questionsOnly(a, n) {
@@ -344,11 +344,13 @@ function afterStudy(params, tab) {
     }
   });
   // Click word to show meaning + add to word book
-  const passageBody = document.getElementById('passage-body');
-  if (passageBody) {
-    setupPassageHighlights(passageBody);
-    passageBody.addEventListener('click', async (e) => {
-      const el = e.target.closest('.en-line');
+  const clickTargets = document.querySelectorAll('#passage-body, .questions-col');
+  clickTargets.forEach(container => {
+    setupPassageHighlights(container);
+    container.addEventListener('click', async (e) => {
+      const card = e.target.closest('.q-card');
+      if (card && ['tf', 'yn', 'fill'].includes(card.dataset.qtype)) return;
+      const el = e.target.closest('.en-line, .q-en, [lang="en"]');
       if (!el || window.getSelection()?.isCollapsed === false) return;
       const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
       if (!range || !el.contains(range.startContainer)) return;
@@ -357,7 +359,7 @@ function afterStudy(params, tab) {
       e.stopPropagation();
       showWordPopup(word, el.textContent.trim(), e.clientX, e.clientY);
     });
-  }
+  });
 
   function getWordAt(line, range) {
     const text = line.textContent;
@@ -490,14 +492,18 @@ function offsetInLine(line, node, offset) {
 
 function setupPassageHighlights(passage) {
   const articleId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2];
-  const variantId = passage.closest('[data-heading-note]').dataset.headingNote;
-  const textKey = 'highlights-text-' + variantId;
+  const variantId = document.querySelector('[data-heading-note]')?.dataset.headingNote || articleId;
+  const isQuestions = passage.matches('.questions-col');
+  const textKey = (isQuestions ? 'highlights-questions-' : 'highlights-text-') + variantId;
   const sentenceKey = 'highlights-' + articleId;
   let marks = safeGet(textKey, []);
   const oldMarks = new Set(safeGet(sentenceKey, []));
   const sentences = [...passage.querySelectorAll('.sentence')];
-  const lines = [...passage.querySelectorAll('.sentence > .en-line, .sentence > .zh-line')];
-  const lineId = line => line.parentElement.id + (line.matches('.en-line') ? ':en' : ':zh');
+  const lines = [...passage.querySelectorAll(isQuestions
+    ? '.q-en, .q-zh, .q-choice [lang="en"], .evidence, .opt-en, .opt > p, .question-context > p, .question-context h4 > span, .q-answer > strong, .answer-zh, .reason'
+    : '.sentence > .en-line, .sentence > .zh-line')];
+  const lineId = line => isQuestions ? 'question-line-' + lines.indexOf(line)
+    : line.parentElement.id + (line.matches('.en-line') ? ':en' : ':zh');
 
   function renderHighlights() {
     for (const sentence of sentences) {
