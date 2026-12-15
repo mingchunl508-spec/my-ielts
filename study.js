@@ -5,11 +5,12 @@ const groupHints={heading:'从段落要点回想正确标题。',contain:'从题
 const zhTitles={article:'文章+题目',questions:'文章+题目',language:'语言考点'};
 const referenceRevision=4;
 let showTranslation = safeGet('ruby.ielts.show-translation.v1', false);
+
+let localDict = {};
+fetch('./data/dictionary.json').then(r => r.ok ? r.json() : {}).then(d => { localDict = d || {}; }).catch(() => {});
+
 let questionOpen=new Map();
 const openHeadings = new Map();
-const localDictionary = fetch(new URL('./data/dictionary.json', import.meta.url))
-  .then(response => response.ok ? response.json() : null)
-  .catch(() => null);
 
 function addr(ref,note){if(!ref)return '';const [p,s]=ref.split('.');return note.paragraphs.find(x=>x.id===p)?.sentences[Number(s)-1]?.[0]||''}
 function loc(id,ref,returnTo,from='questions'){if(!ref)return '';return `<a class="ref-link" href="${esc(url(id,'article',{at:ref,rev:referenceRevision,back:returnTo,from}))}">${icon('pin')}${esc(labelRef(ref))}</a>`}
@@ -184,8 +185,8 @@ function questionCard(a,n,g,q){
     answer=`<div class="q-answer"><span class="answer-label">${initial}</span><strong>${esc(value)}</strong></div>${solution}${q.why?`<p class="reason">${esc(q.why)}</p>`:''}${referenceQuote}${evidence}`;
   }
   const dataRefs = refs.length ? ` data-refs="${esc(refs.join(','))}"` : '';
-  const noteBox = (g.type === 'tf' || g.type === 'yn') ? `<div class="tf-note-wrap"><textarea class="tf-note" data-note-key="${esc(key)}" rows="2" placeholder="写笔记…"></textarea></div>` : '';
-  return `<details id="${esc(qid)}" class="q-card${(g.type === 'tf' || g.type === 'yn') ? ' has-note' : ''}" data-qtype="${esc(g.type)}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary>${noteBox}<div class="q-detail">${answer}</div></details>`;
+  const noteBox = `<div class="tf-note-wrap"><textarea class="tf-note" data-note-key="${esc(key)}" rows="2" placeholder="写笔记…"></textarea></div>`;
+  return `<details id="${esc(qid)}" class="q-card has-note" data-qtype="${esc(g.type)}" data-qkey="${esc(key)}"${dataRefs} ${isOpen?'open':''}><summary><span class="q-num">Q${esc(q.no)}</span><span class="q-main"><span class="q-en" lang="en">${esc(q.en)}</span><span class="q-zh">${esc(q.zh)}</span>${questionChoices(q.choices)}${headingCue}${clue}</span><span class="reveal-cue"><span class="show">看答案</span><span class="hide">收起</span><span class="chev">${icon('chevron')}</span></span></summary>${noteBox}<div class="q-detail">${answer}</div></details>`;
 }
 
 function questionsOnly(a, n) {
@@ -262,6 +263,14 @@ function studyPage(article, n, tab, params, marked) {
         <button type="button" class="btn" id="save-summary">保存</button>
         <button type="button" class="btn" id="cancel-summary" style="margin-left:8px">取消</button>
       </div>
+      <div class="review-summary-area" style="margin-top:14px; padding-top:12px; border-top:1px solid #e4eadc;">
+        <button type="button" class="btn" id="copy-all-content" style="margin-right:8px;">复制本页全部内容</button>
+        <button type="button" class="btn" id="gen-review-summary">生成复习总结</button>
+        <div id="review-result" style="display:none; margin-top:10px;">
+          <div id="review-text" style="line-height:1.7; color:#333;"></div>
+          <button type="button" class="btn" id="copy-review" style="margin-top:8px; font-size:0.85rem;">复制</button>
+        </div>
+      </div>
       ${relatedLink}
     </section>` : '';
     const grouped = Boolean(a.studyGroupCount);
@@ -297,12 +306,9 @@ function updateBulkLabel() {
   button.textContent = all.length && all.every(q => q.open) ? '遮住全部答案' : '展开全部答案';
 }
 
-function clearLocationHighlights() {
-  document.querySelectorAll('.sentence.location-highlight').forEach(el => el.classList.remove('location-highlight'));
-}
-
 function highlightAndScrollToRefs(refs) {
-  clearLocationHighlights();
+  // Clear previous highlights
+  document.querySelectorAll('.sentence.location-highlight').forEach(el => el.classList.remove('location-highlight'));
   if (!refs || !refs.length) return;
   const firstId = 's-' + refs[0];
   const firstEl = document.getElementById(firstId);
@@ -316,17 +322,14 @@ function highlightAndScrollToRefs(refs) {
 }
 
 function afterStudy(params, tab) {
-  let highlightedQuestion;
   document.querySelectorAll('.q-card').forEach(el => el.addEventListener('toggle', () => {
     questionOpen.set(el.dataset.qkey, el.open);
     updateBulkLabel();
     if (el.open && el.dataset.refs) {
       const refs = el.dataset.refs.split(',').filter(Boolean);
       highlightAndScrollToRefs(refs);
-      highlightedQuestion = el;
-    } else if (!el.open && highlightedQuestion === el) {
-      clearLocationHighlights();
-      highlightedQuestion = undefined;
+    } else if (!el.open) {
+      document.querySelectorAll('.sentence.location-highlight').forEach(s => s.classList.remove('location-highlight'));
     }
   }));
   updateBulkLabel();
@@ -343,27 +346,35 @@ function afterStudy(params, tab) {
       scrollElement(target, true);
     }
   });
+
+
+
+
   // Click word to show meaning + add to word book
   const clickTargets = document.querySelectorAll('#passage-body, .questions-col');
   clickTargets.forEach(container => {
-    setupPassageHighlights(container);
     container.addEventListener('click', async (e) => {
+      // Skip simple TF and pure fill answers
       const card = e.target.closest('.q-card');
-      if (card && ['tf', 'yn', 'fill'].includes(card.dataset.qtype)) return;
-      const el = e.target.closest('.en-line, .q-en, [lang="en"]');
-      if (!el || window.getSelection()?.isCollapsed === false) return;
+      if (card && (card.dataset.qtype === 'tf' || card.dataset.qtype === 'yn' || card.dataset.qtype === 'fill')) return;
+
+      const el = e.target.closest('.en-line, .q-en, .q-detail');
+      if (!el) return;
+      const text = el.textContent || '';
       const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
-      if (!range || !el.contains(range.startContainer)) return;
-      const word = getWordAt(el, range);
+      if (!range) return;
+      const word = getWordAt(range);
       if (!word || word.length < 2) return;
       e.stopPropagation();
       showWordPopup(word, el.textContent.trim(), e.clientX, e.clientY);
     });
   });
 
-  function getWordAt(line, range) {
-    const text = line.textContent;
-    let start = offsetInLine(line, range.startContainer, range.startOffset);
+  function getWordAt(range) {
+    const node = range.startContainer;
+    if (node.nodeType !== 3) return '';
+    const text = node.textContent;
+    let start = range.startOffset;
     let end = start;
     while (start > 0 && /[A-Za-z'-]/.test(text[start - 1])) start--;
     while (end < text.length && /[A-Za-z'-]/.test(text[end])) end++;
@@ -388,15 +399,15 @@ function afterStudy(params, tab) {
     popup.style.top = (y + 12) + 'px';
     document.body.appendChild(popup);
 
-    const meaningDisplay = popup.querySelector('#wp-meaning');
-    let meaning = '';
     fetchChinese(word).then(zh => {
-      meaning = zh;
-      meaningDisplay.textContent = meaning || '（可在有道词典查看完整释义）';
+      const m = document.getElementById('wp-meaning');
+      if (m) m.textContent = zh || '（暂无翻译，可点下方有道链接查看）';
     });
 
     document.getElementById('wp-add').onclick = () => {
-      addToWordBook(word, meaning, sentence);
+      const zh = document.getElementById('wp-meaning')?.textContent || '';
+      const clean = zh.includes('点上方') ? '' : zh;
+      addToWordBook(word, clean, sentence);
       popup.remove();
     };
     document.getElementById('wp-close').onclick = () => popup.remove();
@@ -405,21 +416,15 @@ function afterStudy(params, tab) {
 
   async function fetchChinese(word) {
     const key = word.toLowerCase();
-    const dictionary = await localDictionary;
-    if (dictionary && Object.hasOwn(dictionary, key) && typeof dictionary[key] === 'string') {
-      return dictionary[key];
-    }
+    if (localDict[key]) return localDict[key];
+    // Fallback only if not in local dict
     try {
-      const query = new URLSearchParams({ q: word, langpair: 'en|zh-CN' });
-      const r = await fetch('https://api.mymemory.translated.net/get?' + query, {
-        signal: AbortSignal.timeout(6000),
-      });
+      const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(word) + '&langpair=en|zh-CN');
       if (!r.ok) return '';
       const d = await r.json();
-      const text = d.responseData?.translatedText;
-      if (Number(d.responseStatus) !== 200 || typeof text !== 'string') return '';
-      const meaning = text.trim();
-      return meaning.toLowerCase() === key ? '' : meaning;
+      const text = d.responseData?.translatedText || '';
+      if (!text || text.toLowerCase() === key) return '';
+      return text;
     } catch {
       return '';
     }
@@ -434,6 +439,111 @@ function afterStudy(params, tab) {
     // silent add
   }
 
+
+  // Hard question marking (right-click on question number)
+  const hardKey = 'hard-questions-' + (document.querySelector('[data-article-id]')?.dataset.articleId || 'unknown');
+  let hardSet = new Set(JSON.parse(localStorage.getItem(hardKey) || '[]'));
+
+  function applyHardMarks() {
+    document.querySelectorAll('.q-num').forEach(el => {
+      const num = el.textContent.replace(/^Q/, '');
+      el.classList.toggle('hard-q', hardSet.has(num));
+    });
+  }
+  applyHardMarks();
+
+  document.querySelectorAll('.q-num').forEach(el => {
+    el.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const num = el.textContent.replace(/^Q/, '');
+      document.querySelectorAll('.hard-menu').forEach(m => m.remove());
+      const menu = document.createElement('div');
+      menu.className = 'hard-menu';
+      const isHard = hardSet.has(num);
+      menu.innerHTML = `<button type="button" class="btn">${isHard ? '取消难题' : '标记难题'}</button>`;
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+      document.body.appendChild(menu);
+      menu.querySelector('button').onclick = () => {
+        if (isHard) hardSet.delete(num);
+        else hardSet.add(num);
+        localStorage.setItem(hardKey, JSON.stringify([...hardSet]));
+        applyHardMarks();
+        menu.remove();
+      };
+      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
+    });
+  });
+
+  // Selection-based highlight (only selected text, not whole sentence)
+  const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
+  const hlKey = 'highlights-text-' + artId;
+  let highlightedTexts = JSON.parse(localStorage.getItem(hlKey) || '[]');
+
+  function applyTextHighlights() {
+    // Clear existing
+    document.querySelectorAll('.user-hl-span').forEach(s => {
+      const parent = s.parentNode;
+      parent.replaceChild(document.createTextNode(s.textContent), s);
+      parent.normalize();
+    });
+    // Re-apply saved texts
+    highlightedTexts.forEach(txt => {
+      if (!txt) return;
+      const walker = document.createTreeWalker(document.getElementById('passage-body'), NodeFilter.SHOW_TEXT);
+      let node;
+      while (node = walker.nextNode()) {
+        const i = node.textContent.indexOf(txt);
+        if (i >= 0) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + txt.length);
+          const span = document.createElement('span');
+          span.className = 'user-hl-span';
+          range.surroundContents(span);
+          break;
+        }
+      }
+    });
+  }
+  applyTextHighlights();
+
+  const hlContainers = document.querySelectorAll('#passage-body, .questions-col');
+  hlContainers.forEach(passage => {
+  if (passage) {
+    passage.addEventListener('contextmenu', (e) => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+      e.preventDefault();
+      const selectedText = sel.toString().trim();
+      if (!selectedText) return;
+
+      document.querySelectorAll('.hl-menu').forEach(m => m.remove());
+      const menu = document.createElement('div');
+      menu.className = 'hl-menu';
+      const already = highlightedTexts.includes(selectedText);
+      menu.innerHTML = `<button type="button" class="btn">${already ? '取消高亮' : '高亮'}</button>`;
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+      document.body.appendChild(menu);
+
+      menu.querySelector('button').onclick = () => {
+        if (already) {
+          highlightedTexts = highlightedTexts.filter(t => t !== selectedText);
+        } else {
+          highlightedTexts.push(selectedText);
+        }
+        localStorage.setItem(hlKey, JSON.stringify(highlightedTexts));
+        applyTextHighlights();
+        menu.remove();
+        sel.removeAllRanges();
+      };
+      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
+    });
+  }
+  });
+
   // TF note boxes
   document.querySelectorAll('.tf-note').forEach(ta => {
     const key = ta.dataset.noteKey;
@@ -444,6 +554,102 @@ function afterStudy(params, tab) {
       localStorage.setItem('tfnote-' + key, ta.value);
     });
   });
+
+
+
+  // Copy all visible content
+  const copyAllBtn = document.getElementById('copy-all-content');
+  if (copyAllBtn) {
+    copyAllBtn.addEventListener('click', () => {
+      const parts = [];
+      // Title
+      const title = document.querySelector('.article-heading h1')?.textContent || '';
+      const zh = document.querySelector('.article-heading .cn')?.textContent || '';
+      if (title) parts.push('【文章】' + title + (zh ? ' / ' + zh : ''));
+      // Summary
+      const summary = document.getElementById('summary-display')?.textContent?.trim();
+      if (summary) parts.push('\n【文章大意】\n' + summary);
+      // Highlights
+      const hls = [...document.querySelectorAll('.user-hl-span')].map(s => s.textContent.trim()).filter(Boolean);
+      if (hls.length) parts.push('\n【高亮内容】\n' + hls.join('\n'));
+      // Passage text (visible)
+      const passage = document.getElementById('passage-body')?.innerText?.trim();
+      if (passage) parts.push('\n【原文】\n' + passage.slice(0, 3000));
+      // Questions and notes
+      document.querySelectorAll('.q-card').forEach(card => {
+        const num = card.querySelector('.q-num')?.textContent || '';
+        const qen = card.querySelector('.q-en')?.textContent || '';
+        const note = card.querySelector('.tf-note')?.value?.trim();
+        const detail = card.querySelector('.q-detail')?.innerText?.trim();
+        let block = '\n【' + num + '】' + qen;
+        if (note) block += '\n笔记：' + note;
+        if (detail) block += '\n' + detail;
+        parts.push(block);
+      });
+      const text = parts.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        copyAllBtn.textContent = '已复制';
+        setTimeout(() => copyAllBtn.textContent = '复制本页全部内容', 1500);
+      }).catch(() => {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyAllBtn.textContent = '已复制';
+        setTimeout(() => copyAllBtn.textContent = '复制本页全部内容', 1500);
+      });
+    });
+  }
+
+  // Generate review summary
+  const genBtn = document.getElementById('gen-review-summary');
+  const resultBox = document.getElementById('review-result');
+  const resultText = document.getElementById('review-text');
+  const copyBtn = document.getElementById('copy-review');
+  if (genBtn) {
+    genBtn.addEventListener('click', async () => {
+      genBtn.disabled = true;
+      genBtn.textContent = '生成中…';
+      // Collect data
+      const highlights = JSON.parse(localStorage.getItem('highlights-text-' + (document.querySelector('[data-article-id]')?.dataset.articleId || '')) || '[]');
+      const notes = [];
+      document.querySelectorAll('.tf-note').forEach(ta => {
+        if (ta.value.trim()) notes.push(ta.value.trim());
+      });
+      const summary = document.getElementById('summary-display')?.textContent || '';
+      const promptData = {
+        highlights: highlights.slice(0, 8),
+        notes: notes.slice(0, 6),
+        summary: summary.slice(0, 200)
+      };
+      // Simulated AI generation (replace with real API call)
+      const generated = await simulateReviewSummary(promptData);
+      if (resultText) resultText.textContent = generated;
+      if (resultBox) resultBox.style.display = 'block';
+      genBtn.disabled = false;
+      genBtn.textContent = '生成复习总结';
+    });
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const text = resultText?.textContent || '';
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = '已复制';
+        setTimeout(() => copyBtn.textContent = '复制', 1500);
+      });
+    });
+  }
+
+  async function simulateReviewSummary(data) {
+    // TODO: Replace this with a real AI API call
+    // Example: fetch('https://your-backend/summarize', { method:'POST', body: JSON.stringify(data) })
+    await new Promise(r => setTimeout(r, 800));
+    const hl = data.highlights.length ? data.highlights.join('；') : '文章核心观点';
+    return `本文围绕相关主题展开讨论。${hl}。结合题目中的关键信息和笔记要点，可以看出文章强调了主要矛盾与解决思路，提醒读者注意背景条件与作者立场的差异，并建议从文本本身出发理解其论证逻辑。`;
+  }
 
   // Editable summary
   const editBtn = document.getElementById('edit-summary');
@@ -481,112 +687,6 @@ function afterStudy(params, tab) {
     });
   }
 
-}
-
-function offsetInLine(line, node, offset) {
-  const prefix = document.createRange();
-  prefix.selectNodeContents(line);
-  prefix.setEnd(node, offset);
-  return prefix.toString().length;
-}
-
-function setupPassageHighlights(passage) {
-  const articleId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2];
-  const variantId = document.querySelector('[data-heading-note]')?.dataset.headingNote || articleId;
-  const isQuestions = passage.matches('.questions-col');
-  const textKey = (isQuestions ? 'highlights-questions-' : 'highlights-text-') + variantId;
-  const sentenceKey = 'highlights-' + articleId;
-  let marks = safeGet(textKey, []);
-  const oldMarks = new Set(safeGet(sentenceKey, []));
-  const sentences = [...passage.querySelectorAll('.sentence')];
-  const lines = [...passage.querySelectorAll(isQuestions
-    ? '.q-en, .q-zh, .q-choice [lang="en"], .evidence, .opt-en, .opt > p, .question-context > p, .question-context h4 > span, .q-answer > strong, .answer-zh, .reason'
-    : '.sentence > .en-line, .sentence > .zh-line')];
-  const lineId = line => isQuestions ? 'question-line-' + lines.indexOf(line)
-    : line.parentElement.id + (line.matches('.en-line') ? ':en' : ':zh');
-
-  function renderHighlights() {
-    for (const sentence of sentences) {
-      sentence.classList.toggle('user-highlight', oldMarks.has(sentence.id.slice(2)));
-    }
-    const rangesByLine = new Map();
-    for (const { line, start, end } of marks.flat()) {
-      if (!rangesByLine.has(line)) rangesByLine.set(line, []);
-      rangesByLine.get(line).push([start, end]);
-    }
-    for (const line of lines) {
-      const ranges = rangesByLine.get(lineId(line));
-      if (!ranges && !line.firstElementChild) continue;
-      const text = line.textContent;
-      const fragment = document.createDocumentFragment();
-      let cursor = 0;
-      for (const [start, end] of (ranges || []).sort((a, b) => a[0] - b[0])) {
-        if (end <= cursor) continue;
-        if (start > cursor) fragment.append(text.slice(cursor, start));
-        const span = document.createElement('span');
-        span.className = 'user-hl-span';
-        span.textContent = text.slice(Math.max(start, cursor), end);
-        fragment.append(span);
-        cursor = end;
-      }
-      fragment.append(text.slice(cursor));
-      line.replaceChildren(fragment);
-    }
-  }
-
-  renderHighlights();
-  passage.addEventListener('contextmenu', e => {
-    const selection = window.getSelection();
-    if (!selection?.rangeCount || selection.isCollapsed || !selection.toString().trim()) return;
-    const range = selection.getRangeAt(0);
-    if (!passage.contains(range.commonAncestorContainer)) return;
-
-    const selected = [];
-    for (const line of lines) {
-      if (!line.getClientRects().length || !range.intersectsNode(line)) continue;
-      const start = line.contains(range.startContainer) ? offsetInLine(line, range.startContainer, range.startOffset) : 0;
-      const end = line.contains(range.endContainer) ? offsetInLine(line, range.endContainer, range.endOffset) : line.textContent.length;
-      if (line.textContent.slice(start, end).trim()) selected.push({ line: lineId(line), start, end });
-    }
-    if (!selected.length) return;
-    e.preventDefault();
-
-    const existing = marks.findIndex(mark => selected.every(segment => mark.some(saved =>
-      saved.line === segment.line && saved.start <= segment.start && saved.end >= segment.end
-    )));
-    const oldRefs = sentences.filter(sentence => range.intersectsNode(sentence) && oldMarks.has(sentence.id.slice(2)));
-    document.querySelectorAll('.hl-menu').forEach(menu => menu.remove());
-    const menu = document.createElement('div');
-    menu.className = 'hl-menu';
-    menu.style.left = e.clientX + 'px';
-    menu.style.top = e.clientY + 'px';
-
-    function addAction(label, update) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn';
-      button.textContent = label;
-      button.onclick = () => {
-        update();
-        selection.removeAllRanges();
-        renderHighlights();
-        menu.remove();
-      };
-      menu.append(button);
-    }
-
-    addAction(existing >= 0 ? '取消高亮' : '高亮', () => {
-      if (existing >= 0) marks = marks.filter((_, index) => index !== existing);
-      else marks = [...marks, selected];
-      safeSet(textKey, marks);
-    });
-    if (oldRefs.length) addAction('取消整句高亮', () => {
-      oldRefs.forEach(sentence => oldMarks.delete(sentence.id.slice(2)));
-      safeSet(sentenceKey, [...oldMarks]);
-    });
-    document.body.appendChild(menu);
-    setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 50);
-  });
 }
 
 function toggleParagraphHeadings(control) {
