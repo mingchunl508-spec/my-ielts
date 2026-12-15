@@ -477,79 +477,7 @@ function afterStudy(params, tab) {
     });
   });
 
-  // Selection-based highlight (only selected text, not whole sentence)
-  const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
-  const hlKey = 'highlights-text-' + artId;
-  let highlightedTexts = recoverHighlightTexts(artId);
-
-  function applyTextHighlights() {
-    // Clear existing
-    document.querySelectorAll('.user-hl-span').forEach(s => {
-      const parent = s.parentNode;
-      parent.replaceChild(document.createTextNode(s.textContent), s);
-      parent.normalize();
-    });
-    // Re-apply saved texts
-    highlightedTexts.forEach(txt => {
-      if (!txt) return;
-      const root = document.querySelector('.article-shell');
-      if (!root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: node => node.parentElement.closest('#passage-body, .questions-col')
-          && !node.parentElement.closest('textarea, button, script, style')
-          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-      });
-      let node;
-      while (node = walker.nextNode()) {
-        const i = node.textContent.indexOf(txt);
-        if (i >= 0) {
-          const range = document.createRange();
-          range.setStart(node, i);
-          range.setEnd(node, i + txt.length);
-          const span = document.createElement('span');
-          span.className = 'user-hl-span';
-          range.surroundContents(span);
-          break;
-        }
-      }
-    });
-  }
-  applyTextHighlights();
-
-  const hlContainers = document.querySelectorAll('#passage-body, .questions-col');
-  hlContainers.forEach(passage => {
-  if (passage) {
-    passage.addEventListener('contextmenu', (e) => {
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
-      e.preventDefault();
-      const selectedText = sel.toString().trim();
-      if (!selectedText) return;
-
-      document.querySelectorAll('.hl-menu').forEach(m => m.remove());
-      const menu = document.createElement('div');
-      menu.className = 'hl-menu';
-      const already = highlightedTexts.includes(selectedText);
-      menu.innerHTML = `<button type="button" class="btn">${already ? '取消高亮' : '高亮'}</button>`;
-      menu.style.left = e.clientX + 'px';
-      menu.style.top = e.clientY + 'px';
-      document.body.appendChild(menu);
-
-      menu.querySelector('button').onclick = () => {
-        if (already) {
-          highlightedTexts = highlightedTexts.filter(t => t !== selectedText);
-        } else {
-          highlightedTexts.push(selectedText);
-        }
-        localStorage.setItem(hlKey, JSON.stringify(highlightedTexts));
-        applyTextHighlights();
-        menu.remove();
-        sel.removeAllRanges();
-      };
-      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
-    });
-  }
-  });
+  setupTextHighlights();
 
   // TF note boxes
   document.querySelectorAll('.tf-note').forEach(ta => {
@@ -628,7 +556,7 @@ function afterStudy(params, tab) {
       });
       const summary = document.getElementById('summary-display')?.textContent || '';
       const promptData = {
-        highlights: highlights.slice(0, 8),
+        highlights: highlights.slice(0, 8).map(item => typeof item === 'string' ? item : item.text),
         notes: notes.slice(0, 6),
         summary: summary.slice(0, 200)
       };
@@ -720,6 +648,114 @@ function afterStudy(params, tab) {
 
 }
 
+function setupTextHighlights() {
+  const articleId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
+  const key = 'highlights-text-' + articleId;
+  const containers = [...document.querySelectorAll('#passage-body, .questions-col')];
+  const containerId = container => container.id === 'passage-body' ? 'passage' : 'questions';
+  let records = recoverHighlightTexts(articleId);
+
+  function textNodes(container) {
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while (node = walker.nextNode()) nodes.push(node);
+    return nodes;
+  }
+
+  function render() {
+    document.querySelectorAll('.user-hl-span').forEach(span => {
+      const parent = span.parentNode;
+      span.replaceWith(document.createTextNode(span.textContent));
+      parent.normalize();
+    });
+    for (const container of containers) {
+      const nodes = textNodes(container);
+      const text = nodes.map(node => node.textContent).join('');
+      const ranges = [];
+      for (const record of records) {
+        const saved = typeof record === 'string' ? { text: record } : record;
+        if (!saved.text || (saved.container && saved.container !== containerId(container))) continue;
+        let start = saved.start;
+        const exact = Number.isInteger(start) && text.slice(start, start + saved.text.length) === saved.text;
+        if (!exact) {
+          const contextStart = saved.context ? text.indexOf(saved.context) : -1;
+          start = contextStart >= 0 ? text.indexOf(saved.text, contextStart) : text.indexOf(saved.text);
+        }
+        if (start >= 0) ranges.push([start, start + saved.text.length]);
+      }
+      ranges.sort((a, b) => a[0] - b[0]);
+      let position = 0;
+      for (const node of nodes) {
+        const value = node.textContent;
+        const segments = ranges.filter(([start, end]) => end > position && start < position + value.length);
+        if (segments.length && !node.parentElement.closest('textarea, button, script, style')) {
+          const fragment = document.createDocumentFragment();
+          let cursor = 0;
+          for (const [start, end] of segments) {
+            const from = Math.max(cursor, start - position, 0);
+            const to = Math.min(end - position, value.length);
+            if (to <= from) continue;
+            fragment.append(value.slice(cursor, from));
+            const span = document.createElement('span');
+            span.className = 'user-hl-span';
+            span.textContent = value.slice(from, to);
+            fragment.append(span);
+            cursor = to;
+          }
+          fragment.append(value.slice(cursor));
+          node.replaceWith(fragment);
+        }
+        position += value.length;
+      }
+    }
+  }
+
+  render();
+  for (const container of containers) {
+    container.addEventListener('contextmenu', event => {
+      const selection = window.getSelection();
+      if (!selection?.rangeCount || selection.isCollapsed) return;
+      const range = selection.getRangeAt(0);
+      if (!container.contains(range.commonAncestorContainer)) return;
+      const text = selection.toString();
+      if (!text.trim()) return;
+      const prefix = document.createRange();
+      prefix.selectNodeContents(container);
+      prefix.setEnd(range.startContainer, range.startOffset);
+      const start = prefix.toString().length;
+      const end = start + text.length;
+      const id = containerId(container);
+      const existing = records.findIndex(record => typeof record === 'object'
+        ? record.container === id && record.start <= start && record.start + record.text.length >= end
+        : record === text);
+      event.preventDefault();
+      document.querySelectorAll('.hl-menu').forEach(menu => menu.remove());
+      const menu = document.createElement('div');
+      menu.className = 'hl-menu';
+      menu.style.left = event.clientX + 'px';
+      menu.style.top = event.clientY + 'px';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = existing >= 0 ? '取消高亮' : '高亮';
+      button.addEventListener('mousedown', event => event.preventDefault());
+      button.onclick = () => {
+        if (existing >= 0) records.splice(existing, 1);
+        else records.push({ text, container: id, start, context: container.textContent.slice(Math.max(0, start - 20), end + 20) });
+        safeSet(key, records);
+        selection.removeAllRanges();
+        render();
+        menu.remove();
+      };
+      menu.append(button);
+      document.body.append(menu);
+      setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 10);
+    });
+  }
+}
+
+
 function cleanSummaryHtml(html) {
   const template = document.createElement('template');
   template.innerHTML = html;
@@ -751,6 +787,7 @@ function recoverHighlightTexts(articleId) {
   const questionLines = [...document.querySelectorAll('.questions-col .q-en, .questions-col .q-zh, .questions-col .q-choice [lang="en"], .questions-col .evidence, .questions-col .opt-en, .questions-col .opt > p, .questions-col .question-context > p, .questions-col .question-context h4 > span, .questions-col .q-answer > strong, .questions-col .answer-zh, .questions-col .reason')];
 
   function textForRecord(record) {
+    if (record && typeof record.text === 'string') return record;
     if (typeof record === 'string') {
       const sentence = document.getElementById('s-' + record);
       return sentence?.querySelector('.en-line')?.textContent?.trim() || record;
@@ -767,7 +804,8 @@ function recoverHighlightTexts(articleId) {
   for (const key of keys) {
     const saved = safeGet(key, []);
     if (!Array.isArray(saved)) continue;
-    const texts = [...new Set(saved.flat().map(textForRecord).filter(Boolean))];
+    const records = saved.flat().map(textForRecord).filter(Boolean);
+    const texts = [...new Map(records.map(record => [JSON.stringify(record), record])).values()];
     if (texts.length) {
       safeSet(currentKey, texts);
       return texts;
