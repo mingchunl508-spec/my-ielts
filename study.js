@@ -258,9 +258,10 @@ function studyPage(article, n, tab, params, marked) {
         <button type="button" class="toolbtn" id="edit-summary">编辑</button>
       </div>
       <div id="summary-display">${esc(n.summary || '')}</div>
-      <textarea id="summary-editor" class="summary-editor" style="display:none" rows="6">${esc(n.summary || '')}</textarea>
+      <div id="summary-editor" class="summary-editor" contenteditable="true" role="textbox" aria-label="编辑文章大意" aria-multiline="true" style="display:none; min-height:120px; padding:10px; border:1px solid #c5d0b8; border-radius:6px; background:#fbfcf7;"></div>
       <div class="summary-actions" style="display:none; margin-top:8px;">
-        <button type="button" class="btn" id="save-summary">保存</button>
+        <button type="button" class="btn" id="mark-red">标红</button>
+        <button type="button" class="btn" id="save-summary" style="margin-left:8px">保存</button>
         <button type="button" class="btn" id="cancel-summary" style="margin-left:8px">取消</button>
       </div>
       <div class="review-summary-area" style="margin-top:14px; padding-top:12px; border-top:1px solid #e4eadc;">
@@ -669,30 +670,72 @@ function afterStudy(params, tab) {
     const key = 'summary-' + artId;
     const saved = localStorage.getItem(key);
     if (saved != null) display.textContent = saved;
-    editor.value = display.textContent;
+    const formatKey = 'summary-format-' + artId;
+    const formatted = safeGet(formatKey, null);
+    if (formatted?.text === display.textContent && typeof formatted.html === 'string') {
+      display.innerHTML = cleanSummaryHtml(formatted.html);
+    }
+    editor.innerHTML = display.innerHTML;
 
     editBtn.addEventListener('click', () => {
+      editor.innerHTML = display.innerHTML;
       display.style.display = 'none';
       editor.style.display = 'block';
       if (actions) actions.style.display = 'block';
       editor.focus();
     });
+    const markRed = document.getElementById('mark-red');
+    if (markRed) {
+      markRed.addEventListener('mousedown', event => event.preventDefault());
+      markRed.addEventListener('click', () => {
+        const selection = window.getSelection();
+        if (!selection?.rangeCount || selection.isCollapsed) return;
+        const range = selection.getRangeAt(0);
+        if (!editor.contains(range.commonAncestorContainer)) return;
+        const span = document.createElement('span');
+        span.style.color = '#e74c3c';
+        span.style.fontWeight = '600';
+        span.append(range.extractContents());
+        range.insertNode(span);
+        selection.removeAllRanges();
+      });
+    }
     if (saveBtn) saveBtn.addEventListener('click', () => {
-      const val = editor.value.trim();
+      const val = editor.innerText.trim();
+      const html = cleanSummaryHtml(editor.innerHTML);
       localStorage.setItem(key, val);
-      display.textContent = val;
+      safeSet(formatKey, { text: val, html });
+      display.innerHTML = html;
       display.style.display = 'block';
       editor.style.display = 'none';
       if (actions) actions.style.display = 'none';
     });
     if (cancelBtn) cancelBtn.addEventListener('click', () => {
-      editor.value = display.textContent;
+      editor.innerHTML = display.innerHTML;
       display.style.display = 'block';
       editor.style.display = 'none';
       if (actions) actions.style.display = 'none';
     });
   }
 
+}
+
+function cleanSummaryHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  for (const element of [...template.content.querySelectorAll('*')].reverse()) {
+    if (!['SPAN', 'DIV', 'P', 'BR'].includes(element.tagName)) {
+      element.replaceWith(...element.childNodes);
+      continue;
+    }
+    const red = element.style.color === 'rgb(231, 76, 60)';
+    for (const attribute of [...element.attributes]) element.removeAttribute(attribute.name);
+    if (red) {
+      element.style.color = '#e74c3c';
+      element.style.fontWeight = '600';
+    }
+  }
+  return template.innerHTML;
 }
 
 function recoverHighlightTexts(articleId) {
