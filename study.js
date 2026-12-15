@@ -479,16 +479,7 @@ function afterStudy(params, tab) {
   // Selection-based highlight (only selected text, not whole sentence)
   const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
   const hlKey = 'highlights-text-' + artId;
-  let highlightedTexts = JSON.parse(localStorage.getItem(hlKey) || '[]');
-  // Migrate from older key if new key is empty
-  if (!highlightedTexts.length) {
-    const oldKey = 'highlights-' + artId;
-    const oldData = JSON.parse(localStorage.getItem(oldKey) || '[]');
-    if (oldData.length) {
-      highlightedTexts = oldData;
-      localStorage.setItem(hlKey, JSON.stringify(highlightedTexts));
-    }
-  }
+  let highlightedTexts = recoverHighlightTexts(artId);
 
   function applyTextHighlights() {
     // Clear existing
@@ -500,7 +491,13 @@ function afterStudy(params, tab) {
     // Re-apply saved texts
     highlightedTexts.forEach(txt => {
       if (!txt) return;
-      const walker = document.createTreeWalker(document.getElementById('passage-body'), NodeFilter.SHOW_TEXT);
+      const root = document.querySelector('.article-shell');
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: node => node.parentElement.closest('#passage-body, .questions-col')
+          && !node.parentElement.closest('textarea, button, script, style')
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+      });
       let node;
       while (node = walker.nextNode()) {
         const i = node.textContent.indexOf(txt);
@@ -696,6 +693,44 @@ function afterStudy(params, tab) {
     });
   }
 
+}
+
+function recoverHighlightTexts(articleId) {
+  const currentKey = 'highlights-text-' + articleId;
+  const variantId = document.querySelector('[data-heading-note]')?.dataset.headingNote;
+  const keys = [...new Set([
+    currentKey,
+    variantId && 'highlights-text-' + variantId,
+    'highlights-' + articleId,
+    'user-highlights-' + articleId,
+    'hl-' + articleId,
+  ].filter(Boolean))];
+  const questionLines = [...document.querySelectorAll('.questions-col .q-en, .questions-col .q-zh, .questions-col .q-choice [lang="en"], .questions-col .evidence, .questions-col .opt-en, .questions-col .opt > p, .questions-col .question-context > p, .questions-col .question-context h4 > span, .questions-col .q-answer > strong, .questions-col .answer-zh, .questions-col .reason')];
+
+  function textForRecord(record) {
+    if (typeof record === 'string') {
+      const sentence = document.getElementById('s-' + record);
+      return sentence?.querySelector('.en-line')?.textContent?.trim() || record;
+    }
+    if (!record || typeof record !== 'object' || typeof record.line !== 'string') return '';
+    const questionIndex = /^question-line-(\d+)$/.exec(record.line);
+    const sentenceLine = /^(s-.+):(en|zh)$/.exec(record.line);
+    const line = questionIndex ? questionLines[Number(questionIndex[1])]
+      : sentenceLine && document.getElementById(sentenceLine[1])?.querySelector('.' + sentenceLine[2] + '-line');
+    if (!line || !Number.isInteger(record.start) || !Number.isInteger(record.end)) return '';
+    return line.textContent.slice(record.start, record.end).trim();
+  }
+
+  for (const key of keys) {
+    const saved = safeGet(key, []);
+    if (!Array.isArray(saved)) continue;
+    const texts = [...new Set(saved.flat().map(textForRecord).filter(Boolean))];
+    if (texts.length) {
+      safeSet(currentKey, texts);
+      return texts;
+    }
+  }
+  return [];
 }
 
 function toggleParagraphHeadings(control) {
