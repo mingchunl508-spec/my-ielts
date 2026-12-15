@@ -480,6 +480,15 @@ function afterStudy(params, tab) {
   const artId = document.querySelector('[data-article-id]')?.dataset.articleId || location.hash.split('/')[2] || 'unknown';
   const hlKey = 'highlights-text-' + artId;
   let highlightedTexts = JSON.parse(localStorage.getItem(hlKey) || '[]');
+  // Migrate from older key if new key is empty
+  if (!highlightedTexts.length) {
+    const oldKey = 'highlights-' + artId;
+    const oldData = JSON.parse(localStorage.getItem(oldKey) || '[]');
+    if (oldData.length) {
+      highlightedTexts = oldData;
+      localStorage.setItem(hlKey, JSON.stringify(highlightedTexts));
+    }
+  }
 
   function applyTextHighlights() {
     // Clear existing
@@ -574,7 +583,7 @@ function afterStudy(params, tab) {
       if (hls.length) parts.push('\n【高亮内容】\n' + hls.join('\n'));
       // Passage text (visible)
       const passage = document.getElementById('passage-body')?.innerText?.trim();
-      if (passage) parts.push('\n【原文】\n' + passage.slice(0, 3000));
+      if (passage) parts.push('\n【原文】\n' + passage);
       // Questions and notes
       document.querySelectorAll('.q-card').forEach(card => {
         const num = card.querySelector('.q-num')?.textContent || '';
