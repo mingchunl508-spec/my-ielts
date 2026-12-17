@@ -477,6 +477,9 @@ summary .chev{margin-left:auto;color:var(--muted);display:inline-flex}details[op
 }
 
 /* Word book page */
+@media (max-width: 410px) {
+  .top .brand-sep, .top .brand-cn { display: none; }
+}
 .wordbook-date {
   margin: 18px 0;
 }
